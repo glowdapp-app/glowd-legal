@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get glowd</title>
+<meta name="description" content="Your glow-up is almost here: a personal plan from one selfie. Free to download on iPhone.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="glowd">
+<meta property="og:title" content="glowd: your glow-up is almost here">
+<meta property="og:description" content="A personal glow-up plan from one selfie. Free on iPhone.">
+<meta property="og:image" content="https://glowd.tech/assets/glowd-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://us.i.posthog.com" crossorigin>
+<!--
+  TikTok bio-link bridge. TikTok's in-app browser refuses App Store links, so
+  this page gets the visitor into Safari first, then opens the App Store with
+  a campaign token. The look is the one from ../looks/ (three designs, same
+  markup); this file adds what makes it work: the real link to hold, the way
+  into the App Store and the events.
+
+  Link for a bio:   https://glowd.tech/get?c=<creator>
+  Optional:         utm_source / utm_medium / utm_campaign / utm_content
+                    look=a|b|c    two photos (default) | polaroids | full screen
+                    photo=muse|waves|bob
+                    flow=hold|tap
+  Way out of TikTok (iPhone):
+    hold (default)  the button is a plain link to this page. Holding it brings
+                    up the iOS link menu, and "Open Link" there opens Safari.
+                    Two short taps, a hold with no menu, or "No menu?" lead to
+                    the help screen: the ··· menu in TikTok's bar.
+    tap             an App Store button; a tap tries x-safari, then shows the
+                    same help screen.
+  The iOS link menu may preview the link above itself, and the link is this
+  page. That preview ("peek") is not a visit to Safari: it opens nothing, is
+  counted apart, and only says which row of the menu to tap.
+  Test any state:   ?preview=tiktok-ios | ios | ios-return | android | desktop
+                    plus &state=retry | help for the TikTok screen and
+                    &state=peek for the iPhone one
+                    (preview never redirects and marks events is_test=true)
+  Try it on a Mac:  ../harness/ builds a small iPhone app with TikTok's user
+                    agent and its refusals, for the iOS Simulator
+
+  Events (PostHog project Default, org GLOWD), one distinct_id per visit that
+  survives the jump from TikTok to Safari (it rides in the URL as `vid`);
+  every event carries `env`, `flow`, `look`, `photo`, `creator` and `t_ms`
+  since the page loaded.
+  Inside TikTok:
+    bridge_view          every page view (not the peek)
+    bridge_hold_start    first press on the button
+    bridge_hold_short    let go too early (n, ms)
+    bridge_hold_menu     iOS took the touch over: its menu is up (via, ms, n)
+    bridge_hold_no_menu  held long enough and no menu came
+    bridge_hold_open_inside  "Open" in the menu came back as a click here
+    bridge_guide_shown   the help screen was shown (why: hold-short /
+                         hold-no-menu / no-menu-link / open-inside / tap)
+    bridge_guide_back    went back from the help screen
+    bridge_link_copied   copied the link (ok: true/false)
+    bridge_hidden        the page went to the background (after, after_ms)
+    bridge_escape_tap    flow tap: tapped the App Store button
+    bridge_escape_failed flow tap: still inside TikTok 1.8 s after that tap
+  In the menu's preview:
+    bridge_peek          the preview loaded
+    bridge_peek_opened   the preview became a full page (why)
+  In Safari:
+    bridge_escaped       first view in a real browser after TikTok
+    bridge_store_open    sent to the App Store (mode: auto / tap / badge)
+    bridge_store_left    Safari went to the background after that: it opened
+    bridge_store_stuck   still on the page 2.5 s after the auto redirect
+    bridge_returned      came back from the App Store to this page
+-->
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var sp = new URLSearchParams(location.search);
+    var pick = function (value, list) { return list.indexOf(value) >= 0 ? value : list[0]; };
+    var p = sp.get("preview");
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var tiktok = /musical_ly|trill_|BytedanceWebview|ByteLocale/i.test(ua);
+    var env = android ? (tiktok ? "tiktok_android" : "android") : ios ? (tiktok ? "tiktok_ios" : "ios") : "desktop";
+    env = { "tiktok-ios": "tiktok_ios", "tiktok-android": "tiktok_android", ios: "ios", "ios-return": "ios", android: "android", desktop: "desktop" }[p] || env;
+    var root = document.documentElement;
+    root.setAttribute("data-env", env);
+    root.setAttribute("data-flow", pick(sp.get("flow"), ["hold", "tap"]));
+    root.setAttribute("data-look", pick(sp.get("look") || sp.get("design"), ["a", "b", "c"]));
+    root.setAttribute("data-photo", pick(sp.get("photo"), ["muse", "waves", "bob"]));
+    var state = p && sp.get("state");
+    root.setAttribute("data-view", env === "ios" ? (state === "peek" ? "peek" : "finish") : state === "help" ? "help" : "scene");
+    if (state === "retry") root.classList.add("is-retry");
+  })();
+</script>
+<style>
+  @font-face{font-family:DM;src:url(assets/get/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:DM;src:url(assets/get/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:DM;src:url(assets/get/dm-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:DM;src:url(assets/get/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:Moda;src:url(assets/get/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pen;src:url(assets/get/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  *{box-sizing:border-box}
+  :root{color:#1d1c1b;font:500 15px/1.4 DM,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;color-scheme:light}
+  [data-look=a]{--paper:#fffefb;--ink:#191715;--sub:#57504c;--button:#151412;--contrast:#fff}
+  [data-look=b]{--paper:#ffe0e7;--ink:#741533;--sub:#6f3445;--button:#771435;--contrast:#fff8f9}
+  [data-look=c]{--paper:#1c1512;--ink:#fffaf1;--sub:#f6eee6;--button:#fffaf1;--contrast:#1d1512}
+  [data-photo=muse]{--diptych:url(assets/get/muse.webp)}
+  [data-photo=bob]{--diptych:url(assets/get/bob.webp)}
+  [data-photo=waves]{--diptych:url(assets/get/waves.webp)}
+  @media (max-resolution:1.5dppx){
+    [data-photo=muse]{--diptych:url(assets/get/muse-sm.webp)}
+    [data-photo=bob]{--diptych:url(assets/get/bob-sm.webp)}
+    [data-photo=waves]{--diptych:url(assets/get/waves-sm.webp)}
+  }
+  html,body{background:var(--paper)}
+  body,div,h1,p,ol,li{margin:0}
+  ::selection{background:#ffb9c9;color:#471624}
+  button,a{color:inherit;font:inherit;letter-spacing:inherit;border:none;background:none;padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  button{touch-action:manipulation;-webkit-appearance:none;appearance:none}
+  button:focus-visible,a:focus-visible{outline:3px solid #3478eb;outline-offset:3px}
+  [tabindex="-1"]{outline:0}
+  svg{display:block}
+
+  /* One phone-sized stage; every size inside is a share of it. --ph is set
+     only in the menu's preview, where viewport units come out too tall. */
+  .viewport{position:relative;width:min(100%,max(430px,58dvh));margin-inline:auto;height:100vh;height:var(--ph,100dvh);min-height:480px;container-type:size;isolation:isolate;background:var(--paper);color:var(--ink);overflow:hidden}
+  .scene,.guide,.finish,.peek{position:absolute;inset:0;text-align:center;font:500 min(4.1cqw,2.45cqh)/1.36 DM,sans-serif;letter-spacing:-.02em}
+  html:not([data-view=scene]) .scene,html:not([data-view=help]) .guide,html:not([data-view=finish]) .finish,html:not([data-view=peek]) .peek{display:none!important}
+  html:not([data-env=tiktok_ios]) .a-hold,html:not([data-env=desktop]) .a-desk,html:not([data-env$=android]) .a-droid,
+  html[data-env$=android] .m-main,html:not([data-env$=android]) .m-droid{display:none!important}
+
+  .mast{background:currentColor;-webkit-mask:url(assets/get/glowd.svg) center/contain no-repeat;mask:url(assets/get/glowd.svg) center/contain no-repeat;width:24cqw;aspect-ratio:265/110;margin-inline:auto}
+  .message h1,.howto h1,.finished h1{font-weight:700;font-size:min(11.1cqw,6.6cqh);letter-spacing:-.04em;line-height:1.025;padding-block:.15em;margin-block:-.15em}
+  .message p,.howto p,.instructions,.free{color:var(--sub);font-size:min(4.1cqw,2.38cqh);line-height:1.42}
+  .message p{margin-top:2.1cqh}
+  .comparison{position:relative}
+  .picture{background-image:var(--diptych);background-repeat:no-repeat;background-size:calc(200% + 2px) auto;background-position:0 38%;height:100%}
+  .next .picture{background-position:100% 38%}
+  .print{position:relative}
+  .action{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.8cqh;width:100%}
+  /* A real link: holding it is what brings up the iOS menu, so the callout stays on. */
+  .cta{display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;gap:2.6cqw;
+    background:var(--button);color:var(--contrast);border-radius:50cqw;width:84cqw;height:clamp(48px,9.6cqh,18.5cqw);
+    font:600 min(5.65cqw,3.25cqh)/1 DM,sans-serif;letter-spacing:-.03em;transition:transform .15s ease-out;
+    -webkit-touch-callout:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .cta:active,.cta[data-pressed]{transform:scale(.97)}
+  .cta::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.23;transform-origin:left;transform:scaleX(0);z-index:-1}
+  .cta[data-pressed]::before{transform:scaleX(1);transition:transform .52s linear}
+  .cta.nudge{animation:nudge .42s cubic-bezier(.22,1,.36,1)}
+  @keyframes nudge{20%{transform:translateX(-1.8cqw)}45%{transform:translateX(1.5cqw)}70%{transform:translateX(-.8cqw)}}
+  .apple{display:block;aspect-ratio:384/512;height:1.28em;background:currentColor;margin-top:-.11em;mask:url(assets/get/apple.svg) center/contain no-repeat;-webkit-mask:url(assets/get/apple.svg) center/contain no-repeat}
+  .instructions strong{color:var(--ink);font-weight:700}
+  .noMenu{font-size:min(3.6cqw,2.08cqh);font-weight:500;color:var(--sub);text-decoration:underline;text-underline-offset:3px;position:absolute;top:100%;min-height:40px;padding:0 14px}
+  /* The other way out shows only once a short tap or a dismissed menu suggests trouble. */
+  html:not(.is-retry) .noMenu{visibility:hidden}
+  [data-flow=hold] .a-hold :is(.free,.short),[data-flow=tap] .a-hold :is(.long,.instructions,.noMenu){display:none}
+  /* The App Store button: first button of flow "tap", and the way on in Safari. */
+  [data-flow=tap] .a-hold .cta,.cta.store{height:min(10.4cqh,20cqw);width:min(31.2cqh,60cqw);border-radius:min(2cqh,3.8cqw);background:black;color:white;gap:2cqw}
+  [data-flow=tap] .a-hold .apple,.cta.store .apple{height:50%;margin-top:-1cqw}
+  .short{display:block;font:500 min(4.6cqh,8.9cqw)/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;text-align:left}
+  .short small{display:block;font-size:.45em;letter-spacing:.01em;margin-bottom:.08em}
+  .free{font-size:min(3.85cqw,2.2cqh)}
+  .url{display:none;width:84cqw;min-height:44px;margin:2cqh auto 0;padding:8px 12px;border:1px solid var(--sub);border-radius:10px;background:#fff;color:#151413;font:400 16px DM,sans-serif}
+  .url.show{display:block}
+
+  /* A · The photo pair forms the lower edge of the page. */
+  [data-look=a] .scene{display:grid;grid-template-rows:16% 24% 23% 37%;justify-items:center;align-items:center}
+  [data-look=a] .scene .mast{width:25cqw}
+  [data-look=a] .message{grid-row:2}
+  [data-look=a] .message h1{font:500 min(12.55cqw,7.25cqh)/1.035 Moda,Georgia,serif;letter-spacing:-.04em}
+  [data-look=a] .message p{font-size:min(4.25cqw,2.5cqh);margin-top:2.4cqh}
+  [data-look=a] .action{grid-row:3;align-self:start;margin-top:2.8cqh}
+  [data-look=a] .comparison{grid-row:4;display:flex;gap:2px;width:100%;height:100%}
+  [data-look=a] .print{width:50%;overflow:hidden}
+  [data-look=a] .picture{width:max(100%,28cqh);position:absolute;left:50%;transform:translateX(-50%)}
+  [data-look=a] .print span,[data-look=c] .prior span{
+    position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#100a08a6);
+    padding:8cqh 0 3cqh;font:600 4.1cqw/1 DM,sans-serif;color:white;letter-spacing:-.012em}
+  [data-look=a] .noMenu{min-height:5.2cqh}
+  /* B · A pair of instant prints with handwritten captions. */
+  [data-look=b] .scene{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4.7cqh 0 9.7cqh}
+  [data-look=b] .scene .mast{width:28cqw}
+  [data-look=b] .comparison{width:100%;display:flex;align-items:center;justify-content:center;height:36.7cqh}
+  [data-look=b] .print{
+    flex:0 0 min(46cqw,26cqh);height:min(55cqw,31.7cqh);background:#fffefb;padding:min(1.9cqw,1.2cqh);
+    padding-bottom:min(9.3cqw,5.3cqh);color:#491228;
+    box-shadow:0 1px 2px #420f251a,0 5px 12px #4d05201c,0 16px 26px -8px #530c231c;
+    transform:translate(1.6cqw,.3cqh) rotate(-7deg)}
+  [data-look=b] .next{transform:translate(-1.6cqw,-.6cqh) rotate(6deg)}
+  [data-look=b] .print span{display:block;font:600 min(6.75cqw,3.85cqh)/1.28 Pen,cursive;letter-spacing:0}
+  [data-look=b] .message h1{font-size:min(11.8cqw,6.75cqh);line-height:1.01}
+  [data-look=b] .message p{margin-top:1.75cqh}
+  [data-look=b] .action{margin-top:.75cqh}
+  /* C · Portrait filling the screen with a small reference photo. */
+  [data-look=c] .scene{background:#1b1210}
+  [data-look=c] .comparison{position:absolute;inset:0;overflow:hidden;z-index:0}
+  [data-look=c] .next{position:absolute;inset:0;overflow:hidden}
+  [data-look=c] .next .picture{position:absolute;left:50%;transform:translateX(-50%);width:max(100.5cqw,53cqh);background-position:100% top}
+  [data-look=c] .next span{display:none}
+  [data-look=c] .next::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0c07054a,transparent 22%,transparent 38%,#180f0c66 51%,#1b1210 70%)}
+  [data-look=c] .prior{z-index:1;position:absolute;top:4.5cqh;right:5.4cqw;width:min(21cqw,12cqh);aspect-ratio:3/4;border-radius:3.5cqw;border:2px solid #fffcf5;overflow:hidden;box-shadow:0 4px 14px #1c0d0924}
+  [data-look=c] .prior span{padding:3.8cqh 0 .96cqh;font-size:min(3.15cqw,1.85cqh)}
+  [data-look=c] .prior .picture{background-size:calc(201% + 4px) auto}
+  [data-look=c] .scene .mast{position:absolute;z-index:1;left:6.5cqw;top:5.1cqh;width:26cqw}
+  [data-look=c] .message{position:absolute;inset:auto 0 27.2cqh;text-align:center}
+  [data-look=c] .message h1{font:500 min(12.3cqw,7.15cqh)/1.035 Moda,Georgia,serif;letter-spacing:-.037em}
+  [data-look=c] .m-main p{display:none}
+  [data-look=c] .action{position:absolute;bottom:8.4cqh;gap:2cqh}
+  [data-look=c][data-flow=tap] .a-hold .cta,[data-look=c] .cta.store{color:#111;background:#fff}
+
+  /* Help: the ··· menu in TikTok's own bar, just above the page. */
+  .guide,.finish,.peek{display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5cqh 6cqw 4.5cqh}
+  .guide .mast{align-self:flex-start;margin-left:0}
+  .route,.down,.row svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  .route{position:absolute;inset:1.9cqh 4.4cqw auto auto;width:28cqw;height:17cqh;stroke-width:3.5}
+  .howto{width:100%}
+  .howto h1{font-size:min(10.65cqw,6.5cqh)}
+  [data-look=a] :is(.howto,.finished) h1,[data-look=c] :is(.howto,.finished) h1{font:500 min(11.7cqw,6.8cqh)/1.06 Moda,serif}
+  .howto p{font-size:min(4.45cqw,2.55cqh);margin-top:2.4cqh}
+  .howto ol{list-style:none;counter-reset:step;padding:0;margin:6cqh auto 0;display:flex;flex-direction:column;align-items:flex-start;width:fit-content;gap:3.6cqh}
+  .howto li{counter-increment:step;display:flex;align-items:center;gap:3cqw;line-height:1.3;font-size:min(4.9cqw,2.75cqh);letter-spacing:-.025em}
+  .howto li::before{content:counter(step);color:var(--paper);background:var(--ink);width:1.76em;aspect-ratio:1;border-radius:50%;font-size:.86em;font-weight:700;display:grid;place-items:center}
+  .points{display:inline-flex;width:1.32em;height:.29em;align-items:center;justify-content:center;font-size:1em;vertical-align:middle;margin:0 .14em .15em}
+  .points::after{content:'';display:block;width:.28em;height:.28em;border-radius:50%;background:currentColor;box-shadow:.49em 0 currentColor,-.49em 0 currentColor}
+  .foot{display:flex;justify-content:center;gap:1cqw}
+  .back{color:var(--sub);padding:13px;text-decoration:underline;text-underline-offset:4px}
+  .back.ok{color:var(--ink);text-decoration:none}
+
+  /* Safari: on the way to the App Store. */
+  .finished .apple{height:12cqw;margin:0 auto 3.8cqh}
+  .t-back,.is-return .t-go{display:none}
+  .is-return .t-back{display:inline}
+  .hand{display:flex;flex-direction:column;align-items:center;gap:1.8cqh;width:100%}
+  .cta.store{opacity:0;transition:opacity .3s,transform .15s ease-out}
+  .show-cta .cta.store{opacity:1}
+
+  /* The iOS link menu's preview of this page: it only says which row to tap. */
+  [data-view=peek] .viewport{min-height:0}
+  .peek{padding-bottom:3cqh}
+  .row{display:inline-flex;align-items:center;gap:2.6cqw;margin-top:3.4cqh;height:min(15cqw,10.5cqh);padding:0 6.5cqw 0 5cqw;border-radius:min(4.6cqw,3.2cqh);
+    background:#fff;color:#151413;box-shadow:0 1px 2px #0000001f,0 12px 26px -12px #00000066;
+    font:500 min(5.6cqw,3.9cqh)/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+  .row svg{width:1.25em;height:1.25em;stroke-width:1.6}
+  .down{flex:none;width:min(8.5cqw,5.6cqh);height:auto;aspect-ratio:34/74;stroke-width:5;animation:drop .7s ease-in-out infinite alternate}
+  @keyframes drop{from{transform:translateY(-1.4cqh)}}
+
+  /* A computer: the same screen, with a code to scan. */
+  .a-desk{flex-direction:row;justify-content:center;gap:4.5cqw;text-align:left}
+  .qr{flex:none;width:25cqw;padding:2cqw;background:#fff;border-radius:3cqw}
+  .qr svg{width:100%;height:auto;shape-rendering:crispEdges}
+  .a-desk b{display:block;max-width:36cqw;font:600 min(4.7cqw,2.75cqh)/1.22 DM,sans-serif;letter-spacing:-.03em}
+  .a-desk a{display:inline-block;margin-top:1.2cqh;color:var(--sub);font-size:min(3.85cqw,2.2cqh);text-decoration:underline;text-underline-offset:3px}
+  [data-look=c] .m-droid p{display:block}
+
+  @media(prefers-reduced-motion:reduce){.cta,.cta[data-pressed]::before,.cta.store{transition:none}.cta.nudge,.down{animation:none}}
+</style>
+<noscript><style>.cta.store{opacity:1}</style></noscript>
+</head>
+<body>
+<div class="viewport">
+
+<!-- First screen. Inside TikTok on iPhone it carries the button to hold; on
+     Android and on a computer the same screen carries a copy button or a code. -->
+<main class="scene">
+  <div class="mast" role="img" aria-label="glowd"></div>
+  <div class="comparison" role="img" aria-label="Illustrative AI portraits of the same person before and after styling">
+    <div class="print prior"><div class="picture"></div><span>Before</span></div>
+    <div class="print next"><div class="picture"></div><span>After</span></div>
+  </div>
+  <div class="message m-main">
+    <h1>Your glow-up<br>is almost here.</h1>
+    <p>Get a personal plan from one selfie.</p>
+  </div>
+  <div class="message m-droid">
+    <h1>On iPhone<br>for now.</h1>
+    <p>Glowd isn’t on Android yet.<br>Open this link on an iPhone.</p>
+  </div>
+  <div class="action a-hold">
+    <a class="cta" id="btn-hold" href="https://glowd.tech/get" draggable="false">
+      <span class="apple" aria-hidden="true"></span>
+      <span class="long">Hold to download</span>
+      <span class="short"><small>Download on the</small>App Store</span>
+    </a>
+    <p class="instructions" id="hint" aria-live="polite">Then tap <strong>“Open Link”</strong></p>
+    <p class="free">Free to download on iPhone</p>
+    <button class="noMenu" id="btn-nomenu" type="button">No menu?</button>
+  </div>
+  <div class="action a-desk">
+    <span class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="QR code for glowd.tech/get"><path stroke="#141518" d="M0 0.5h7m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h8m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h3m1 0h1m3 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m1 0h2m2 0h2m-19 1h1m1 0h2m1 0h3m1 0h1m3 0h2m2 0h3m2 0h1m2 0h1m1 0h2m-27 1h1m4 0h6m3 0h1m2 0h6m3 0h1m-26 1h1m1 0h2m2 0h3m2 0h1m1 0h3m2 0h1m2 0h1m1 0h2m-26 1h2m4 0h2m1 0h1m1 0h2m5 0h1m1 0h2m4 0h1m-28 1h1m2 0h3m4 0h2m3 0h2m3 0h1m1 0h1m1 0h2m-26 1h1m1 0h1m5 0h1m3 0h1m1 0h1m3 0h1m2 0h1m3 0h3m-28 1h1m1 0h10m1 0h1m3 0h4m1 0h2m1 0h3m-27 1h1m4 0h2m4 0h1m1 0h2m2 0h5m3 0h1m-27 1h1m1 0h1m2 0h3m1 0h1m6 0h5m1 0h3m1 0h1m-26 1h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m-28 1h1m2 0h1m1 0h3m7 0h3m6 0h1m1 0h1m-24 1h3m1 0h1m3 0h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m-26 1h1m3 0h3m1 0h2m1 0h2m2 0h3m1 0h7m-19 1h4m1 0h2m1 0h1m3 0h1m3 0h5m-29 1h7m1 0h1m1 0h1m2 0h1m5 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h4m3 0h2m1 0h1m1 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h4m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h3m3 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m5 0h1m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m-28 1h7m1 0h1m1 0h4m2 0h1m1 0h4m5 0h1"/></svg></span>
+    <span><b>Scan with your iPhone camera</b><a id="btn-badge" href="https://apps.apple.com/app/id6760931929">or open the App Store</a></span>
+  </div>
+  <div class="action a-droid">
+    <button class="cta" id="btn-copy-android" type="button"><span class="long">Copy link</span></button>
+    <input class="url" id="url-android" type="text" readonly aria-label="Link to this page">
+  </div>
+</main>
+
+<!-- Help inside TikTok: the ··· menu in its bar -->
+<main class="guide">
+  <div class="mast" role="img" aria-label="glowd"></div>
+  <svg class="route" viewBox="0 0 138 129" aria-hidden="true"><path d="M4 124C55 122 79 86 76 66C73 46 52 45 52 62C52 86 108 81 130 5M109 19Q122 11 130 4L134 31"/></svg>
+  <div class="howto">
+    <h1 tabindex="-1" id="t-help">Two more taps.</h1>
+    <p>Open this page in your browser<br>to get Glowd from the App Store.</p>
+    <ol><li><span>Tap <span class="points" role="img" aria-label="the three dots"></span> at the top right.</span></li>
+    <li><span>Choose <strong>Open in browser</strong>.</span></li></ol>
+    <input class="url" id="url-escape" type="text" readonly aria-label="Link to this page">
+  </div>
+  <div class="foot"><button class="back" id="btn-copy" type="button">Copy the link</button><button class="back" id="btn-back" type="button">Go back</button></div>
+</main>
+
+<!-- Safari or any other iPhone browser: straight to the App Store -->
+<main class="finish">
+  <div class="mast" role="img" aria-label="glowd"></div>
+  <div class="finished"><span class="apple" aria-hidden="true"></span><h1><span class="t-go">Opening the<br>App Store</span><span class="t-back">Ready when<br>you are.</span></h1></div>
+  <div class="hand">
+    <a class="cta store" id="btn-store" href="https://apps.apple.com/app/id6760931929">
+      <span class="apple" aria-hidden="true"></span>
+      <span class="short"><small>Download on the</small>App Store</span>
+    </a>
+    <p class="free" id="store-status" aria-live="polite">Free to download on iPhone</p>
+  </div>
+</main>
+
+<!-- The preview that the iOS link menu shows above itself -->
+<main class="peek">
+  <div class="mast" role="img" aria-label="glowd"></div>
+  <div class="howto">
+    <h1>One more tap.</h1>
+    <p>In the menu below, choose</p>
+    <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg>Open Link</div>
+  </div>
+  <svg class="down" viewBox="0 0 34 74" aria-hidden="true"><path d="M17 4v62M5 54l12 15 12-15"/></svg>
+</main>
+
+</div>
+<script>
+(function () {
+  "use strict";
+
+  // PostHog project "Default" (org GLOWD). The project key can only send events.
+  var PH_KEY = "phc_yb53WZkABSps1mM49aqybVMrf3HPJIjp5KXsZYhM6xO";
+  var PH_URL = "https://us.i.posthog.com/i/v0/e/";
+  var APP_ID = "6760931929";
+  // App Store Connect provider token (glowd-site/app/src/lib/app-store.ts).
+  // Without it ASC → Analytics → Campaigns ignores `ct`.
+  var APP_STORE_PT = "128681670";
+
+  var t0 = Date.now(), lastEvent = "", lastAt = t0;
+  var root = document.documentElement;
+  var env = root.getAttribute("data-env");
+  var flow = root.getAttribute("data-flow");
+  var url = new URL(location.href);
+  var q = url.searchParams;
+  var ua = navigator.userAgent || "";
+  var preview = q.get("preview");
+  var isTest = !!preview || q.has("test") || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var inTikTokEnv = env === "tiktok_ios" || env === "tiktok_android";
+  var $ = function (id) { return document.getElementById(id); };
+  var setView = function (view) { root.setAttribute("data-view", view); };
+
+  // Which in-app browser, if any. iOS web views drop the "Safari/" token.
+  var inApp = /musical_ly|trill_|BytedanceWebview|ByteLocale/i.test(ua) ? "tiktok"
+    : /Instagram/.test(ua) ? "instagram"
+    : /FBAN|FBAV|FB_IAB/.test(ua) ? "facebook"
+    : /Snapchat/i.test(ua) ? "snapchat"
+    : (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua)) ? "webview"
+    : "";
+  if (preview && inTikTokEnv) inApp = "tiktok";
+
+  function store(kind, key, value) {
+    try {
+      var s = window[kind];
+      if (value === undefined) return s.getItem(key);
+      s.setItem(key, value);
+    } catch (e) { return null; }
+  }
+  function newId() {
+    try { return crypto.randomUUID(); } catch (e) {
+      return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    }
+  }
+  function slug(value, max) {
+    return String(value || "").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, max);
+  }
+
+  // One id per visit. Inside TikTok it is written into the URL, so the hold
+  // menu, "Open in browser", x-safari and a pasted link all carry it into Safari.
+  var vid = q.get("vid");
+  if (!/^[A-Za-z0-9-]{8,64}$/.test(vid || "")) vid = newId();
+  var cameFromTikTok = q.get("src") === "tt";
+  var escaped = cameFromTikTok && !inTikTokEnv;
+  if (inTikTokEnv) {
+    q.set("vid", vid);
+    q.set("src", "tt");
+    try { history.replaceState(history.state, "", url.toString()); } catch (e) {}
+  }
+  var shareUrl = (function () {
+    var u = new URL(url.toString());
+    // ?test stays, so a test visit is still marked as one after it leaves for Safari.
+    u.searchParams.delete("preview");
+    u.searchParams.delete("state");
+    return u.toString();
+  })();
+
+  // The iOS link menu (press and hold) may preview the link above itself: this
+  // page again at full width, cut to the room above the menu. That is about
+  // two thirds of the screen's height at most; a browser gives a page more.
+  function looksLikePeek() {
+    var w = window.innerWidth, h = window.innerHeight;
+    return /iPhone|iPod/.test(ua) && h > 0 && w <= h && h < screen.height * 0.74;
+  }
+  // With ?preview the state is forced. Otherwise an iPhone browser that got
+  // here from TikTok may be that preview, and its window can start at another
+  // size and settle a moment later (seen on the first preview after a cold
+  // start: full height at load, the cut height 50-100 ms on). So the page
+  // shows what it looks like now and decides what it is a moment later, in
+  // the iPhone part below.
+  var peek = env === "ios" && !!preview && q.get("state") === "peek";
+  var maybePeek = env === "ios" && !preview && cameFromTikTok && /iPhone|iPod/.test(ua);
+  function showPeek(on) {
+    peek = on;
+    if (base) base.peek = on;
+    // Viewport units come out taller than the preview; this is what shows.
+    if (on) root.style.setProperty("--ph", window.innerHeight + "px");
+    else root.style.removeProperty("--ph");
+    setView(on ? "peek" : "finish");
+  }
+  if (maybePeek) showPeek(looksLikePeek());
+
+  // Attribution: ?c=<creator> plus any utm_*. `ct` is what App Store Connect sees.
+  var creator = slug(q.get("c") || q.get("ref") || q.get("referral"), 30);
+  var utm = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+    var v = q.get(k);
+    if (v) utm[k] = v.slice(0, 100);
+  });
+  var source = slug(utm.utm_source || (inApp === "tiktok" || cameFromTikTok ? "tiktok" : inApp || "direct"), 12);
+  var ct = slug([source, creator || utm.utm_campaign || utm.utm_content].filter(Boolean).join("_"), 40) || "bridge";
+  var storeParams = new URLSearchParams();
+  if (APP_STORE_PT) storeParams.set("pt", APP_STORE_PT);
+  storeParams.set("ct", ct);
+  storeParams.set("mt", "8");
+  var storeUrl = "https://apps.apple.com/app/id" + APP_ID + "?" + storeParams.toString();
+
+  var base = {
+    page: "get",
+    env: env,
+    flow: flow,
+    look: root.getAttribute("data-look"),
+    photo: root.getAttribute("data-photo"),
+    in_app: inApp,
+    creator: creator,
+    ct: ct,
+    vid: vid,
+    escaped: escaped,
+    peek: peek,
+    is_test: isTest,
+    preview: preview || "",
+    lang: navigator.language || "",
+    user_agent: ua.slice(0, 300),
+    $current_url: location.href,
+    $host: location.host,
+    $pathname: location.pathname,
+    $referrer: document.referrer || "$direct",
+    $screen_width: screen.width,
+    $screen_height: screen.height,
+    $viewport_width: window.innerWidth,
+    $viewport_height: window.innerHeight,
+    $lib: "glowd-bridge",
+    $process_person_profile: false
+  };
+  for (var k in utm) base[k] = utm[k];
+
+  // Raw capture call: no SDK to download, and keepalive lets the last event
+  // finish even when the page hands off to Safari or the App Store.
+  function track(event, props) {
+    var properties = { t_ms: Date.now() - t0 };
+    for (var a in base) properties[a] = base[a];
+    // The window can change size after the page loads (the menu's preview does).
+    properties.$viewport_width = window.innerWidth;
+    properties.$viewport_height = window.innerHeight;
+    for (var b in props || {}) properties[b] = props[b];
+    if (event !== "bridge_hidden") { lastEvent = event; lastAt = Date.now(); }
+    var body = JSON.stringify({ api_key: PH_KEY, event: event, distinct_id: vid, timestamp: new Date().toISOString(), properties: properties });
+    // A page already in the background may not get to finish a fetch.
+    if (document.hidden) {
+      try { if (navigator.sendBeacon(PH_URL, new Blob([body], { type: "text/plain" }))) return; } catch (e0) {}
+    }
+    try {
+      fetch(PH_URL, { method: "POST", body: body, keepalive: true, credentials: "omit", headers: { "Content-Type": "text/plain" } })["catch"](function () {});
+    } catch (e) {
+      try { navigator.sendBeacon(PH_URL, new Blob([body], { type: "text/plain" })); } catch (e2) {}
+    }
+  }
+
+  function copy(text) {
+    function legacy() {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(t);
+      t.select();
+      t.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      t.remove();
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return Promise.race([
+        navigator.clipboard.writeText(text).then(function () { return true; }),
+        new Promise(function (_, reject) { setTimeout(function () { reject(new Error("timeout")); }, 800); })
+      ])["catch"](legacy);
+    }
+    return Promise.resolve(legacy());
+  }
+
+  // Copy, and if the clipboard is blocked show the link so it can be selected by hand.
+  function copyWithFeedback(button, label, input, where, doneLabel) {
+    return copy(shareUrl).then(function (ok) {
+      track("bridge_link_copied", { ok: ok, where: where });
+      if (ok) {
+        label.textContent = doneLabel;
+        button.classList.add("ok");
+      } else {
+        input.value = shareUrl;
+        input.classList.add("show");
+        input.focus();
+        input.select();
+      }
+      return ok;
+    });
+  }
+
+  var hiddenSince = 0, storeAt = 0, storeMode = "";
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) return;
+    var now = Date.now();
+    hiddenSince = now;
+    if (storeAt && now - storeAt < 15000) {
+      // Safari went to the background right after the hand-off: the App Store took over.
+      track("bridge_store_left", { mode: storeMode, ms: now - storeAt });
+      storeAt = 0;
+    } else if (env === "tiktok_ios" && !preview) {
+      // From inside TikTok, leaving for Safari looks like this page going to the background.
+      track("bridge_hidden", { after: lastEvent, after_ms: now - lastAt });
+    }
+  });
+  window.addEventListener("pagehide", function () { hiddenSince = Date.now(); });
+
+  function openStore(mode) {
+    storeAt = Date.now();
+    storeMode = mode;
+    track("bridge_store_open", { mode: mode });
+    location.href = storeUrl;
+  }
+
+  var markEscaped = function () {
+    if (!escaped || store("sessionStorage", "glowd_esc_" + vid)) return;
+    track("bridge_escaped");
+    store("sessionStorage", "glowd_esc_" + vid, "1");
+  };
+  // A visit that may be the preview is counted once it is known which it is.
+  if (!maybePeek) {
+    if (peek) track("bridge_peek");
+    else { track("bridge_view"); markEscaped(); }
+  }
+
+  if (env === "tiktok_ios") {
+    var cta = $("btn-hold");
+    var hint = $("hint");
+    var prompt = hint.innerHTML;
+    var copyBtn = $("btn-copy");
+
+    var showHelp = function (why) {
+      if (root.getAttribute("data-view") === "help") return;
+      cta.removeAttribute("data-pressed");
+      setView("help");
+      $("t-help").focus({ preventScroll: true });
+      track("bridge_guide_shown", { guide: "dots", why: why });
+    };
+    $("btn-nomenu").addEventListener("click", function () { showHelp("no-menu-link"); });
+    $("btn-back").addEventListener("click", function () {
+      // Back on the first screen the other way out stays within reach.
+      root.classList.add("is-retry");
+      hint.innerHTML = prompt;
+      setView("scene");
+      track("bridge_guide_back");
+    });
+    copyBtn.addEventListener("click", function () {
+      copyWithFeedback(copyBtn, copyBtn, $("url-escape"), "help", "Link copied, paste it in Safari");
+    });
+
+    if (flow === "tap") {
+      // A real link tap (not a script redirect) is what a web view most often
+      // hands on to iOS, so the App Store button is an x-safari link.
+      cta.href = "x-safari-" + shareUrl;
+      cta.addEventListener("click", function () {
+        var tappedAt = Date.now();
+        track("bridge_escape_tap", { method: "x-safari" });
+        setTimeout(function () { showHelp("tap"); }, 260);
+        setTimeout(function () {
+          if (hiddenSince < tappedAt) track("bridge_escape_failed", { method: "x-safari" });
+        }, 1800);
+      });
+    } else {
+      // The button is a plain https link to this page, so a long press brings
+      // up the iOS link menu, and "Open Link" there leaves for Safari.
+      // A short tap must not reload the page.
+      cta.href = shareUrl;
+      var HOLD_MS = 520;
+      var KEEP = "Keep holding until the menu appears.";
+      if (preview && q.get("state") === "retry") hint.textContent = KEEP;
+      var downAt = 0, upAt = 0, menuAt = 0, presses = 0, shorts = 0;
+      cta.addEventListener("pointerdown", function (e) {
+        if (e.button > 0 || downAt) return;
+        downAt = Date.now();
+        presses += 1;
+        cta.classList.remove("nudge");
+        cta.setAttribute("data-pressed", "");
+        hint.innerHTML = prompt;
+        if (presses === 1) track("bridge_hold_start");
+      });
+      var release = function (how) {
+        if (!downAt) return;
+        var held = Date.now() - downAt;
+        downAt = 0;
+        upAt = Date.now();
+        cta.removeAttribute("data-pressed");
+        // iOS cancels the touch when its own menu takes it over.
+        if (how !== "up" && held > 300) {
+          menuAt = upAt;
+          root.classList.add("is-retry");
+          track("bridge_hold_menu", { via: how, ms: held, n: presses });
+          return;
+        }
+        if (how === "up" && held >= HOLD_MS) {
+          // A full hold that ended with an ordinary lift: no menu took the
+          // touch over, so after a moment show the other way out.
+          track("bridge_hold_no_menu", { ms: held, n: presses });
+          setTimeout(function () { if (hiddenSince < upAt) showHelp("hold-no-menu"); }, 1100);
+          return;
+        }
+        shorts += 1;
+        track("bridge_hold_short", { n: shorts, ms: held });
+        if (shorts > 1) { showHelp("hold-short"); return; }
+        root.classList.add("is-retry");
+        hint.textContent = KEEP;
+        void cta.offsetWidth;
+        cta.classList.add("nudge");
+      };
+      cta.addEventListener("pointerup", function () { release("up"); });
+      cta.addEventListener("pointercancel", function () { release("cancel"); });
+      cta.addEventListener("pointerleave", function () { release("leave"); });
+      cta.addEventListener("click", function (e) {
+        e.preventDefault();
+        // "Open" picked in the menu and handed back here as a plain click, with
+        // no touch before it: on this phone the menu does not leave TikTok.
+        var now = Date.now();
+        if (menuAt && now - menuAt < 120000 && now - upAt > 700) {
+          track("bridge_hold_open_inside");
+          showHelp("open-inside");
+        }
+      });
+    }
+  }
+
+  if (env === "ios") {
+    var storeBtn = $("btn-store");
+    var status = $("store-status");
+    storeBtn.href = storeUrl;
+    storeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      openStore("tap");
+    });
+
+    var showReturn = function () {
+      root.classList.add("is-return", "show-cta");
+    };
+    var redirectedKey = "glowd_store_" + vid;
+    var arrive = function (delay) {
+      if (preview === "ios-return" || store("sessionStorage", redirectedKey)) {
+        showReturn();
+      } else if (!preview) {
+        store("sessionStorage", redirectedKey, "1");
+        setTimeout(function () {
+          var leftAt = Date.now();
+          openStore("auto");
+          // Some browsers swallow the App Store hand-off; say what to do.
+          setTimeout(function () {
+            if (hiddenSince >= leftAt) return;
+            if (maybePeek && looksLikePeek()) {
+              // It was the preview after all, and it settled too late to tell.
+              showPeek(true);
+              track("bridge_peek", { late: true });
+              return;
+            }
+            root.classList.add("is-stuck", "show-cta");
+            status.textContent = "Tap the button to open the App Store";
+            track("bridge_store_stuck");
+          }, 2500);
+        }, delay);
+      }
+      setTimeout(function () { root.classList.add("show-cta"); }, preview ? 0 : 1200);
+    };
+
+    if (maybePeek) {
+      var decided = false, settling = 0, leaving = 0;
+      var isPage = function (delay) {
+        decided = true;
+        showPeek(false);
+        track("bridge_view");
+        markEscaped();
+        arrive(delay);
+      };
+      var decide = function () {
+        if (!looksLikePeek()) { isPage(0); return; }
+        decided = true;
+        showPeek(true);
+        track("bridge_peek");
+      };
+      // A tap on the preview opens it full size, and a touch can only reach a
+      // real page: either way it is no longer a preview.
+      var leavePeek = function (why) {
+        if (!peek) return;
+        track("bridge_peek_opened", { why: why });
+        isPage(150);
+      };
+      settling = setTimeout(decide, 350);
+      window.addEventListener("resize", function () {
+        if (!decided) {
+          showPeek(looksLikePeek());
+          clearTimeout(settling);
+          settling = setTimeout(decide, 200);
+          return;
+        }
+        if (!peek) return;
+        clearTimeout(leaving);
+        if (looksLikePeek()) { showPeek(true); return; }
+        // The size can jump for a moment; leave only if it stays a full page.
+        leaving = setTimeout(function () { if (!looksLikePeek()) leavePeek("resize"); }, 300);
+      });
+      window.addEventListener("pointerdown", function () {
+        if (decided) { leavePeek("touch"); return; }
+        clearTimeout(settling);
+        isPage(0);
+      });
+    } else if (!peek) {
+      arrive(150);
+    }
+
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted || peek) return;
+      showReturn();
+      track("bridge_returned");
+    });
+  }
+
+  if (env === "android" || env === "tiktok_android") {
+    var copyAndroid = $("btn-copy-android");
+    copyAndroid.addEventListener("click", function () {
+      copyWithFeedback(copyAndroid, copyAndroid.querySelector(".long"), $("url-android"), "android", "Link copied");
+    });
+  }
+
+  if (env === "desktop") {
+    var badge = $("btn-badge");
+    badge.href = storeUrl;
+    badge.addEventListener("click", function () { track("bridge_store_open", { mode: "badge" }); });
+  }
+})();
+</script>
+</body>
+</html>
