@@ -54,7 +54,7 @@
     bridge_hold_short    let go too early (n, ms)
     bridge_hold_menu     iOS took the touch over: its menu is up (via, ms, n)
     bridge_hold_no_menu  held long enough and no menu came
-    bridge_hold_open_inside  "Open" in the menu came back as a click here
+    bridge_hold_open_inside  "Open Link" in the menu loaded the page inside TikTok again
     bridge_guide_shown   the help screen was shown (why: hold-short /
                          hold-no-menu / no-menu-link / open-inside / tap)
     bridge_guide_back    went back from the help screen
@@ -66,7 +66,11 @@
     bridge_peek          the preview loaded
     bridge_peek_opened   the preview became a full page (why)
   In Safari:
-    bridge_escaped       first view in a real browser after TikTok
+    bridge_escaped       first view in a real browser after TikTok (escape_via:
+                         link = the URL carried the visit id, so the hold menu
+                         or a copied link; browser = a creator's link with no
+                         id, which is what TikTok's own "Open in browser" opens;
+                         that visit has a new id and counts as TikTok traffic)
     bridge_store_open    sent to the App Store (mode: auto / tap / badge)
     bridge_store_left    Safari went to the background after that: it opened
     bridge_store_stuck   still on the page 2.5 s after the auto redirect
@@ -388,9 +392,17 @@
   // One id per visit. Inside TikTok it is written into the URL, so the hold
   // menu, "Open in browser", x-safari and a pasted link all carry it into Safari.
   var vid = q.get("vid");
-  if (!/^[A-Za-z0-9-]{8,64}$/.test(vid || "")) vid = newId();
+  var carried = /^[A-Za-z0-9-]{8,64}$/.test(vid || "");
+  // A link with no id in a plain browser keeps one id for the tab, so a reload is the same visit.
+  if (!carried) vid = (!inTikTokEnv && store("sessionStorage", "glowd_vid")) || newId();
+  if (!inTikTokEnv) store("sessionStorage", "glowd_vid", vid);
+  var creator = slug(q.get("c") || q.get("ref") || q.get("referral"), 30);
   var cameFromTikTok = q.get("src") === "tt";
-  var escaped = cameFromTikTok && !inTikTokEnv;
+  // TikTok's own "Open in browser" opens the bio link as it was written, without
+  // the id added here (seen on a phone, TikTok 47.9). So a creator's link in a
+  // plain iPhone browser has left TikTok too, by that road.
+  var viaBrowser = !cameFromTikTok && env === "ios" && !inApp && !!creator;
+  var escaped = !inTikTokEnv && (cameFromTikTok || viaBrowser);
   if (inTikTokEnv) {
     q.set("vid", vid);
     q.set("src", "tt");
@@ -405,11 +417,11 @@
   })();
 
   // The iOS link menu (press and hold) may preview the link above itself: this
-  // page again at full width, cut to the room above the menu. That is about
-  // two thirds of the screen's height at most; a browser gives a page more.
+  // page again at full width, cut to the room above the menu. On phones that
+  // was 0.61-0.68 of the screen's height; Safari gave a page 0.78-0.83.
   function looksLikePeek() {
     var w = window.innerWidth, h = window.innerHeight;
-    return /iPhone|iPod/.test(ua) && h > 0 && w <= h && h < screen.height * 0.74;
+    return /iPhone|iPod/.test(ua) && h > 0 && w <= h && h < screen.height * 0.73;
   }
   // With ?preview the state is forced. Otherwise an iPhone browser that got
   // here from TikTok may be that preview, and its window can start at another
@@ -430,13 +442,12 @@
   if (maybePeek) showPeek(looksLikePeek());
 
   // Attribution: ?c=<creator> plus any utm_*. `ct` is what App Store Connect sees.
-  var creator = slug(q.get("c") || q.get("ref") || q.get("referral"), 30);
   var utm = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
     var v = q.get(k);
     if (v) utm[k] = v.slice(0, 100);
   });
-  var source = slug(utm.utm_source || (inApp === "tiktok" || cameFromTikTok ? "tiktok" : inApp || "direct"), 12);
+  var source = slug(utm.utm_source || (inApp === "tiktok" || cameFromTikTok || viaBrowser ? "tiktok" : inApp || "direct"), 12);
   var ct = slug([source, creator || utm.utm_campaign || utm.utm_content].filter(Boolean).join("_"), 40) || "bridge";
   var storeParams = new URLSearchParams();
   if (APP_STORE_PT) storeParams.set("pt", APP_STORE_PT);
@@ -455,6 +466,7 @@
     ct: ct,
     vid: vid,
     escaped: escaped,
+    escape_via: !escaped ? "" : cameFromTikTok ? "link" : "browser",
     peek: peek,
     is_test: isTest,
     preview: preview || "",
@@ -475,7 +487,11 @@
 
   // Raw capture call: no SDK to download, and keepalive lets the last event
   // finish even when the page hands off to Safari or the App Store.
+  // TikTok's link scanner opens a bio link once it is saved (a Douyin web view
+  // from China, it runs scripts). Not a visitor.
+  var isBot = /Bytespider|AppName\/aweme|Googlebot|bingbot|HeadlessChrome|facebookexternalhit/i.test(ua);
   function track(event, props) {
+    if (isBot) return;
     var properties = { t_ms: Date.now() - t0 };
     for (var a in base) properties[a] = base[a];
     // The window can change size after the page loads (the menu's preview does).
@@ -614,15 +630,22 @@
       var HOLD_MS = 520;
       var KEEP = "Keep holding until the menu appears.";
       if (preview && q.get("state") === "retry") hint.textContent = KEEP;
-      var downAt = 0, upAt = 0, menuAt = 0, presses = 0, shorts = 0;
+      var downAt = 0, upAt = 0, presses = 0, shorts = 0, startX = 0, startY = 0, moved = 0;
+      var menuKey = "glowd_menu_" + vid;
       cta.addEventListener("pointerdown", function (e) {
         if (e.button > 0 || downAt) return;
         downAt = Date.now();
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = 0;
         presses += 1;
         cta.classList.remove("nudge");
         cta.setAttribute("data-pressed", "");
         hint.innerHTML = prompt;
         if (presses === 1) track("bridge_hold_start");
+      });
+      cta.addEventListener("pointermove", function (e) {
+        if (downAt) moved = Math.max(moved, Math.abs(e.clientX - startX), Math.abs(e.clientY - startY));
       });
       var release = function (how) {
         if (!downAt) return;
@@ -630,14 +653,18 @@
         downAt = 0;
         upAt = Date.now();
         cta.removeAttribute("data-pressed");
-        // iOS cancels the touch when its own menu takes it over.
-        if (how !== "up" && held > 300) {
-          menuAt = upAt;
+        if (how !== "up") {
+          // The touch was taken away, not lifted. A finger that slid was a
+          // scroll. One that stayed put was taken over by the iOS link menu:
+          // on phones that came 0.16-0.4 s into the press, so the length of
+          // the press says nothing here.
+          if (moved > 8 || held < 100) return;
+          store("sessionStorage", menuKey, String(upAt));
           root.classList.add("is-retry");
           track("bridge_hold_menu", { via: how, ms: held, n: presses });
           return;
         }
-        if (how === "up" && held >= HOLD_MS) {
+        if (held >= HOLD_MS) {
           // A full hold that ended with an ordinary lift: no menu took the
           // touch over, so after a moment show the other way out.
           track("bridge_hold_no_menu", { ms: held, n: presses });
@@ -655,16 +682,17 @@
       cta.addEventListener("pointerup", function () { release("up"); });
       cta.addEventListener("pointercancel", function () { release("cancel"); });
       cta.addEventListener("pointerleave", function () { release("leave"); });
-      cta.addEventListener("click", function (e) {
-        e.preventDefault();
-        // "Open" picked in the menu and handed back here as a plain click, with
-        // no touch before it: on this phone the menu does not leave TikTok.
-        var now = Date.now();
-        if (menuAt && now - menuAt < 120000 && now - upAt > 700) {
-          track("bridge_hold_open_inside");
-          showHelp("open-inside");
-        }
-      });
+      // A plain tap must not reload the page.
+      cta.addEventListener("click", function (e) { e.preventDefault(); });
+
+      // "Open Link" that stays inside TikTok loads this page again, in TikTok,
+      // under the same visit id, right after the menu was up.
+      var menuSeen = +store("sessionStorage", menuKey) || 0;
+      if (!preview && carried && menuSeen && Date.now() - menuSeen < 120000) {
+        store("sessionStorage", menuKey, "0");
+        track("bridge_hold_open_inside");
+        showHelp("open-inside");
+      }
     }
   }
 
