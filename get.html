@@ -73,7 +73,7 @@
                          that visit has a new id and counts as TikTok traffic)
     bridge_store_open    sent to the App Store (mode: auto / tap / badge)
     bridge_store_left    Safari went to the background after that: it opened
-    bridge_store_stuck   still on the page 2.5 s after the auto redirect
+    bridge_store_stuck   still on the page 3.3 s after the auto redirect
     bridge_returned      came back from the App Store to this page
 -->
 <script>
@@ -490,6 +490,8 @@
   // TikTok's link scanner opens a bio link once it is saved (a Douyin web view
   // from China, it runs scripts). Not a visitor.
   var isBot = /Bytespider|AppName\/aweme|Googlebot|bingbot|HeadlessChrome|facebookexternalhit/i.test(ua);
+  var sending = [];
+  var wasVisible = !document.hidden;
   function track(event, props) {
     if (isBot) return;
     var properties = { t_ms: Date.now() - t0 };
@@ -500,15 +502,24 @@
     for (var b in props || {}) properties[b] = props[b];
     if (event !== "bridge_hidden") { lastEvent = event; lastAt = Date.now(); }
     var body = JSON.stringify({ api_key: PH_KEY, event: event, distinct_id: vid, timestamp: new Date().toISOString(), properties: properties });
-    // A page already in the background may not get to finish a fetch.
-    if (document.hidden) {
+    // A page that went to the background may not get to finish a fetch. One
+    // that has not been shown yet (Safari still coming up) can.
+    if (document.hidden && wasVisible) {
       try { if (navigator.sendBeacon(PH_URL, new Blob([body], { type: "text/plain" }))) return; } catch (e0) {}
     }
     try {
-      fetch(PH_URL, { method: "POST", body: body, keepalive: true, credentials: "omit", headers: { "Content-Type": "text/plain" } })["catch"](function () {});
+      sending.push(fetch(PH_URL, { method: "POST", body: body, keepalive: true, credentials: "omit", headers: { "Content-Type": "text/plain" } })["catch"](function () {}));
     } catch (e) {
       try { navigator.sendBeacon(PH_URL, new Blob([body], { type: "text/plain" })); } catch (e2) {}
     }
+  }
+
+  // Runs `go` once every event so far has been delivered, or after `max` ms.
+  function afterSent(max, go) {
+    var gone = false;
+    var once = function () { if (!gone) { gone = true; go(); } };
+    setTimeout(once, max);
+    Promise.all(sending).then(once, once);
   }
 
   function copy(text) {
@@ -553,7 +564,7 @@
 
   var hiddenSince = 0, storeAt = 0, storeMode = "";
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) return;
+    if (!document.hidden) { wasVisible = true; return; }
     var now = Date.now();
     hiddenSince = now;
     if (storeAt && now - storeAt < 15000) {
@@ -571,7 +582,13 @@
     storeAt = Date.now();
     storeMode = mode;
     track("bridge_store_open", { mode: mode });
-    location.href = storeUrl;
+    var go = function () { location.href = storeUrl; };
+    // The automatic hand-off comes right after the page loads, and the App
+    // Store can cover Safari before the events are out: on iOS 27.2 a visit
+    // reached it with nothing sent from Safari. So they go first, for 0.8 s
+    // at most. A tap leaves at once, it has to stay a tap.
+    if (mode === "auto") afterSent(800, go);
+    else go();
   }
 
   var markEscaped = function () {
@@ -729,7 +746,7 @@
             root.classList.add("is-stuck", "show-cta");
             status.textContent = "Tap the button to open the App Store";
             track("bridge_store_stuck");
-          }, 2500);
+          }, 3300);
         }, delay);
       }
       setTimeout(function () { root.classList.add("show-cta"); }, preview ? 0 : 1200);
