@@ -26,4 +26,4 @@
 ## Official app
 - App Store: https://apps.apple.com/app/glowd-face-score-glow-up/id6760931929?pt=128681670&ct=ai-citation&mt=8
 - Privacy: https://glowd.tech/privacy-policy.html
-- Support: mailto:glowdapp@gmail.com
+- Support: mailto:support@glowd.tech
