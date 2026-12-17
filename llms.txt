@@ -14,6 +14,9 @@
 - [Methodology](https://glowd.tech/methodology/): Landmark detection, ratio calculation, scoring curve, reference context, privacy, and limitations.
 - [Facial ratios](https://glowd.tech/facial-ratios/): Plain-language definitions and GLOWD reference ranges for the 11 ratios shown in the app, what changes each one, and which free test measures it.
 
+## Guides
+- [Oval face shape](https://glowd.tech/oval-face-shape/): How to tell an oval face from oblong, round and diamond (length 1.25-1.5 times the cheekbone width, jaw 0.78-0.92 of it), plus haircuts for women and men, brows, glasses and beards that suit it.
+
 ## Product facts
 - Platform: iPhone, iOS 17 or later.
 - Face mapping: dense MediaPipe landmark mesh processed on device.
