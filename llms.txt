@@ -7,8 +7,12 @@
 - [Canthal tilt test](https://glowd.tech/canthal-tilt-test/): Free in-browser test. Measures the angle of each eye in degrees against the pupil line; bands and matching liner and brow shapes.
 - [Attractiveness test](https://glowd.tech/attractiveness-test/): Free in-browser proportion test. Harmony Score out of 10 from 13 facial ratios, with facial thirds, symmetry, eye spacing, face length and jaw width.
 - [Face shape detector](https://glowd.tech/face-shape-detector/): Free in-browser test. Classifies oval, round, square, heart, diamond or oblong from three ratios, with haircuts and brows for each.
+- [Facial symmetry test](https://glowd.tech/facial-symmetry-test/): Free in-browser test. Symmetry score out of 10 from five feature pairs against the face's centre line (GLOWD reference range 0-4% of face width), per-feature breakdown, eye and brow height, and the face rebuilt from two left or two right halves.
+- [Golden ratio face calculator](https://glowd.tech/golden-ratio-face-calculator/): Free in-browser test. Match to 1.618 on four classic golden-ratio proportions, shown next to the two proportions research supports (eyes-to-mouth ~36% of face length, pupil distance ~46% of face width; Pallett, Link & Lee 2010). States plainly that the golden ratio is not a proven rule of facial beauty.
+- [What hairstyle suits me](https://glowd.tech/what-hairstyle-suits-me/): Free in-browser test. Face shape from a selfie, then haircuts to try and to skip for women and men, plus a forehead note from the hairline found in the photo.
+- [Facial thirds calculator](https://glowd.tech/facial-thirds-calculator/): Free in-browser test. Upper, middle and lower thirds as shares of face length (GLOWD range 30-36% each), with the hairline found in the photo rather than estimated, and the upper-lip share of the lower third.
 - [Methodology](https://glowd.tech/methodology/): Landmark detection, ratio calculation, scoring curve, reference context, privacy, and limitations.
-- [Facial ratios](https://glowd.tech/facial-ratios/): Plain-language definitions for the 11 ratios shown in the app.
+- [Facial ratios](https://glowd.tech/facial-ratios/): Plain-language definitions and GLOWD reference ranges for the 11 ratios shown in the app, what changes each one, and which free test measures it.
 
 ## Product facts
 - Platform: iPhone, iOS 17 or later.
