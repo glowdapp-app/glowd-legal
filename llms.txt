@@ -16,6 +16,7 @@
 
 ## Guides
 - [Oval face shape](https://glowd.tech/oval-face-shape/): How to tell an oval face from oblong, round and diamond (length 1.25-1.5 times the cheekbone width, jaw 0.78-0.92 of it), plus haircuts for women and men, brows, glasses and beards that suit it.
+- [PSL scale](https://glowd.tech/psl-scale/): What the 1-8 PSL rating from looksmaxxing forums is, where its name comes from (PUAHate, SlutHate, Lookism) and why it is not a scientific scale, plus a free in-browser calculator that places the GLOWD Harmony Score on it with a printed formula: PSL = 1 + (Harmony - 4) x 7/6, between 1 and 8. Proportions only, no skin, hair, body or expression.
 
 ## Product facts
 - Platform: iPhone, iOS 17 or later.
