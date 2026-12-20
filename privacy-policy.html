@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – GLOWD</title>
+  <title>Privacy Policy | GLOWD</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -120,112 +120,232 @@
 
 <main>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: March 21, 2026 · Last updated: March 21, 2026</p>
+  <p class="meta">Effective date: December 20, 2026 · Last updated: December 20, 2026</p>
 
   <div class="tldr">
-    <strong>The short version:</strong> GLOWD analyzes your face entirely on your device. Your photos and facial data never leave your phone. We do not create user accounts and do not sell or share personal data. We use PostHog for anonymous usage analytics and RevenueCat for subscription management.
+    <strong>The short version:</strong> It depends on your version of GLOWD. In version 1.3.3 and older, we never get your photos. From version 2.0, GLOWD still measures your face on your phone, but the AI features send the photos you choose to our server and to Google, and only after you say yes. Our server does not save those photos. It deletes finished AI results after about 48 hours. Every version sends some data to PostHog (how the app is used), RevenueCat (purchases) and TikTok (how well our ads work).
   </div>
 
-  <h2>1. Information We Do Not Collect</h2>
-  <p>GLOWD is designed with a privacy-first architecture. We do not:</p>
-  <ul>
-    <li>Upload, transmit, or store your photos on any server</li>
-    <li>Collect, store, or share biometric data (facial geometry, landmarks, or measurements) outside your device</li>
-    <li>Require or create user accounts</li>
-    <li>Collect your name, email address, phone number, or any personally identifiable information</li>
-    <li>Use cookies, tracking pixels, or advertising networks</li>
-    <li>Track your location</li>
-    <li>Log your facial data or analysis results on our servers</li>
-  </ul>
-  <p>All facial analysis happens entirely on your device using MediaPipe (by Google), running fully offline. Your data never leaves your phone.</p>
+  <h2>1. Who is responsible for your data</h2>
+  <p>GLOWD is made by Maksym Pustovit, the developer named on the GLOWD page in the App Store. "We" and "us" on this page mean him. He decides how your data is used, and he answers your questions at <a href="mailto:support@glowd.tech">support@glowd.tech</a>.</p>
 
-  <h2>2. On-Device Processing</h2>
-  <p>When you take or upload a photo:</p>
-  <ol>
-    <li>MediaPipe detects up to 468 facial landmarks on your device, entirely offline</li>
-    <li>GLOWD calculates 13 facial ratios (proportions) from those landmarks</li>
-    <li>A scoring algorithm compares your ratios to statistical baselines</li>
-    <li>You see the results, including your Harmony Index score</li>
-  </ol>
-  <p>This entire process occurs locally on your device. No photos, landmarks, ratios, or results are transmitted to GLOWD servers or any third party.</p>
-
-  <h2>3. Local Data Storage</h2>
-  <p>All scan results (scores and ratio values) are stored locally on your device only. Because all biometric processing occurs on-device and no biometric data is ever collected by us, there is no biometric data for us to retain, disclose, or protect on our servers.</p>
-
-  <h2>4. Camera and Photo Library Access</h2>
-  <p>GLOWD requests access to your device's camera and/or photo library solely for the purpose of capturing or selecting a photo for facial analysis. We use Apple's standard permission prompts. You can revoke these permissions at any time via your device's Settings app. When you deny camera or photo access, you can still use other features of the app, but facial analysis will not be available.</p>
-
-  <h2>5. Purchase Information</h2>
-  <p>If you subscribe to GLOWD's premium features, the payment transaction is processed entirely by Apple through the App Store. We do not receive, process, or store your payment information (credit card number, billing address, etc.).</p>
-  <p>We use <strong>RevenueCat</strong> to manage subscription entitlements. RevenueCat receives an anonymous app user ID (a randomly generated UUID), your subscription status, and purchase receipts from Apple — but no payment card details, photos, or biometric data. RevenueCat's privacy policy is available at <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a>.</p>
-
-  <h2>6. Analytics</h2>
-  <p>GLOWD uses PostHog for analytics to understand how users interact with the app (e.g., which features are used, where users encounter errors). This helps us improve the product. PostHog collects:</p>
-  <ul>
-    <li>Anonymous usage events (feature opens, button taps, onboarding steps)</li>
-    <li>Device type and OS version</li>
-    <li>App version and crash logs</li>
-    <li>Self-reported gender (selected during onboarding, stored as an anonymous user property)</li>
-    <li>Onboarding quiz responses (interest level, app familiarity — stored anonymously)</li>
-    <li>Subscription tier (free or premium)</li>
-    <li>Days since first install and number of scans performed</li>
-  </ul>
-  <p>PostHog does <strong>not</strong> collect:</p>
-  <ul>
-    <li>Your photos or facial landmark data</li>
-    <li>Any personally identifiable information (name, email, phone number)</li>
-    <li>Your payment information</li>
-    <li>Your location</li>
-  </ul>
-  <p>Screen-view tracking is disabled in our PostHog configuration. You can view PostHog's privacy policy at <a href="https://posthog.com/privacy" target="_blank">posthog.com/privacy</a>.</p>
-
-  <h2>7. Third-Party Services</h2>
+  <h2>2. Your version matters</h2>
+  <p>If you see the tabs Glow Up, Studio and Profile at the bottom of the app, you have version 2.0 or newer.</p>
   <table>
     <thead>
       <tr>
-        <th>Service</th>
-        <th>Purpose</th>
-        <th>Data received</th>
+        <th>What</th>
+        <th>1.3.3 and older</th>
+        <th>2.0 and newer</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>MediaPipe</strong> (Google)</td>
-        <td>On-device facial landmark detection</td>
-        <td>Runs entirely on your device; no data is sent to Google</td>
+        <td>Measuring your face</td>
+        <td>On your phone</td>
+        <td>On your phone</td>
       </tr>
       <tr>
-        <td><strong>PostHog</strong></td>
-        <td>Anonymous usage analytics</td>
-        <td>See Section 6 above. <a href="https://posthog.com/privacy" target="_blank">PostHog privacy policy</a></td>
+        <td>Points and measurements of your face</td>
+        <td>Stay on your phone</td>
+        <td>Stay on your phone</td>
       </tr>
       <tr>
-        <td><strong>RevenueCat</strong></td>
-        <td>Subscription management and entitlement verification</td>
-        <td>Anonymous app user ID, subscription status, purchase receipts. No payment card data, photos, or biometric data. <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat privacy policy</a></td>
+        <td>Your photos</td>
+        <td>Stay on your phone. We never get them.</td>
+        <td>Go to our server and to Google only when you use an AI feature, and only after you agree</td>
       </tr>
       <tr>
-        <td><strong>Apple App Store</strong></td>
-        <td>Payment processing and app distribution</td>
-        <td>Apple handles all payment data; we receive only subscription receipts via RevenueCat</td>
+        <td>Check-in photos, your mood, the exercise mirror</td>
+        <td>Not in this version</td>
+        <td>Stay on your phone</td>
+      </tr>
+      <tr>
+        <td>Account</td>
+        <td>None</td>
+        <td>A private account without a name, email or password</td>
+      </tr>
+      <tr>
+        <td>App usage, purchases, ad measurement</td>
+        <td>Yes, see sections 6, 7 and 8</td>
+        <td>Yes, see sections 6, 7 and 8</td>
       </tr>
     </tbody>
   </table>
-  <p>None of these services receive your photos or biometric data.</p>
 
-  <h2>8. Data Retention</h2>
-  <p>Because all analysis happens on your device and we do not collect your personal or biometric data, there is nothing for us to retain on our servers. Scan history is stored locally on your device and can be deleted at any time through the app's settings. Anonymous PostHog analytics events are retained per PostHog's standard data retention policy.</p>
+  <h2>3. Photos and AI (version 2.0 and newer)</h2>
+  <p>Before any photo leaves your phone, GLOWD shows a screen that names Google and asks you to confirm that you are 18 or older and that you agree. If you say no, no photo is sent.</p>
+  <p><strong>When a photo is sent.</strong> After you agree and start something that needs AI:</p>
+  <ul>
+    <li>After you tap Analyze on a face scan, your selfie is sent to write the notes in your report and to make the "after" picture</li>
+    <li>AI reports and Future You use the photo you choose</li>
+    <li>Studio tools, such as a haircut, makeup or an outfit, use the photos you choose. Steal a look also uses the photo of the look you want to copy</li>
+    <li>Product check uses your photo of the label and the question you type</li>
+  </ul>
+  <p><strong>What goes with it.</strong> The choices needed for the result, such as the haircut you picked and whether you chose woman or man. We do not send your name or the points of your face.</p>
+  <p><strong>On our server.</strong> Hidden data inside the photo, such as the place and time it was taken, is removed. The photo is kept only in memory while the result is being made. We do not save it. We save the finished result, so you can get it back if your connection drops. We delete it about 48 hours later.</p>
+  <p><strong>At Google.</strong> We use Google's Gemini API. We ask Google not to store the request. Google still keeps what is sent and the result for up to 55 days to find abuse and to follow the law, and its staff may look at content that its safety systems flag. This is written in <a href="https://ai.google.dev/gemini-api/docs/usage-policies" target="_blank">Google's usage policy</a>.</p>
+  <p>What else Google may do with this content is written in the <a href="https://ai.google.dev/gemini-api/terms" target="_blank">Gemini API terms</a>.</p>
+  <p><strong>Safety check.</strong> Before making a result, AI checks photos of people for nudity and for people who clearly look under 18. If a photo is refused, we save only the reason, not the photo.</p>
+  <p><strong>What we never do.</strong> We do not use your photos to find out who you are, to train our own AI, or for ads.</p>
+  <p><strong>Changing your mind.</strong> Turn off AI features in Profile &gt; Settings at any time. Lessons, check-ins, exercises and the results saved on your phone keep working.</p>
 
-  <h2>9. International Data Transfers</h2>
-  <p>All biometric data processing occurs on your device. Anonymous analytics events collected by PostHog may be transferred to and stored on servers in the United States in accordance with PostHog's privacy policy.</p>
-  <p><strong>For users in the European Economic Area (EEA):</strong> because we do not collect personal data as defined under GDPR, data subject rights (access, rectification, erasure, portability, restriction) do not require action on our part — your biometric and photo data is entirely in your hands, on your device.</p>
-  <p><strong>For users in California:</strong> under the CCPA/CPRA, you have the right to know what personal information is collected. We confirm that we do not collect, sell, or share personal information as defined by California law. The anonymous analytics data described in Section 6 is not "personal information" as defined by the CCPA.</p>
+  <h2>4. Your private account (version 2.0 and newer)</h2>
+  <p>The AI features need an account, so that your credits are yours. GLOWD makes it for you. There is no name, email or password. On our server we keep:</p>
+  <ul>
+    <li>A random account number</li>
+    <li>Scrambled copies of two codes, so we can find your account on a new phone: a random key that GLOWD keeps in your iCloud Keychain, and the code Apple gives to your copy of the app. We cannot turn them back into the originals</li>
+    <li>When you agreed to AI and confirmed that you are 18 or older</li>
+    <li>A list of your requests: which tool, when, how many credits, and whether it worked</li>
+    <li>Your credits, your subscription dates and the numbers of your App Store purchases</li>
+    <li>What each AI request cost us</li>
+    <li>For up to about three days, counters that stop abuse. One of them uses a scrambled form of your IP address</li>
+  </ul>
+  <p>Our server is run by Supabase in the United States. Like any hosting company, it can keep short technical logs that include IP addresses.</p>
 
-  <h2>10. Changes to This Policy</h2>
-  <p>If we make material changes to this Privacy Policy, we will update the "Last updated" date at the top and, where practicable, notify users through the app. Continued use of GLOWD after changes become effective constitutes acceptance of the updated policy.</p>
+  <h2>5. What stays on your phone</h2>
+  <p><strong>Version 1.3.3 and older:</strong> your scans, with their photos and scores, are saved in the app. If you back up your iPhone to iCloud or to a computer, Apple includes them in that backup.</p>
+  <p><strong>Version 2.0 and newer:</strong> your reports, saved looks, check-in photos, mood and lesson progress are saved in the app and locked by iOS together with your phone. They are not part of your iPhone backup, so save the pictures you want to keep before you change phones. If you type a first name, it is saved on your phone and not sent to us. Scans made in an older version stay where they were.</p>
+  <p>If you paste a link to a post from TikTok, Instagram or Pinterest, your phone opens that post to get its picture. That site then sees the visit, as it would in a browser.</p>
 
-  <h2>11. Contact Us</h2>
-  <p>If you have questions about this Privacy Policy or our privacy practices, please contact us at:</p>
+  <h2>6. How you use the app (PostHog)</h2>
+  <p>We use PostHog to see which parts of the app work and where people get stuck. It receives:</p>
+  <ul>
+    <li>What you do in the app: screens you open, buttons you tap, scans you start, and purchases</li>
+    <li>Your answers in the first questions: woman or man, age group, your goal and similar choices. If you type a name there, we see only that you typed one, or how long it is</li>
+    <li>A promo code, if you enter one</li>
+    <li>Your phone model, iOS version, app version, language, time zone and App Store country</li>
+    <li>Your IP address, and the city it points to. This is a rough place, not your exact location. We never ask for your location</li>
+    <li>A random number for your copy of the app</li>
+  </ul>
+  <p>In version 1.3.3 and older, some of these events also include your overall face score, which is one number. They never include your photos or the points and measurements of your face.</p>
+  <p>We may compare the time and IP address of a visit to our site with the first launch of the app, to learn which links bring people to GLOWD. See <a href="https://posthog.com/privacy" target="_blank">PostHog's privacy policy</a>.</p>
+
+  <h2>7. Purchases (Apple and RevenueCat)</h2>
+  <p>Apple takes the payment. We never see your card or billing address.</p>
+  <p>RevenueCat tells the app what you have bought. It receives a random ID, your purchases and subscription status, and basic facts about your phone and app. From version 2.0 that ID is your GLOWD account number. If you came from an ad in the App Store, RevenueCat also learns from Apple which of our ads it was. See <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's privacy policy</a>.</p>
+
+  <h2>8. Ad measurement (TikTok)</h2>
+  <p>There are no ads inside GLOWD. We do advertise GLOWD on TikTok, and the app contains TikTok's software so we can see which ads work. It sends TikTok a few events: you opened the app, finished the first questions, saw a scan result, or bought something, and which product. With them it sends your IP address, phone model, iOS version, language and country, and an ID that Apple gives to apps from the same developer. TikTok's software can also collect technical facts about the screens and buttons in the app.</p>
+  <p>iPhone asks if you allow GLOWD to track you. If you allow it, TikTok also gets your advertising ID and can link these events with what it knows about you. If you tap Ask App Not to Track, it does not get the advertising ID.</p>
+  <p>The other data above is still sent. You can change your answer in iPhone Settings &gt; Privacy &amp; Security &gt; Tracking. See <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank">TikTok's privacy policy</a>.</p>
+  <p>TikTok never gets your photos, the points of your face or your score from us.</p>
+
+  <h2>9. Our website</h2>
+  <p>The free face tests on glowd.tech run in your browser. Your photo is not uploaded. The site uses PostHog to count visits, tests, the result label of a test, such as your face shape, and clicks on the App Store button. On most pages the visitor number is forgotten when you close the tab. One older page, glowd.tech/app, keeps it in a cookie. To run the tests, your browser downloads files from jsDelivr and Google, so they see your IP address.</p>
+
+  <h2>10. Who gets what</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Why</th>
+        <th>What it gets</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Google</strong> (Gemini API)</td>
+        <td>Makes the AI results in version 2.0 and newer</td>
+        <td>The photos, choices and questions you send to an AI feature. Face measuring uses Google's MediaPipe on your phone and sends Google none of this</td>
+      </tr>
+      <tr>
+        <td><strong>Supabase</strong></td>
+        <td>Runs our server for version 2.0 and newer</td>
+        <td>Your private account and finished AI results, for about 48 hours</td>
+      </tr>
+      <tr>
+        <td><strong>PostHog</strong></td>
+        <td>App and website statistics</td>
+        <td>Section 6 and section 9. No photos</td>
+      </tr>
+      <tr>
+        <td><strong>RevenueCat</strong></td>
+        <td>Subscriptions and credits</td>
+        <td>Section 7. No photos, no card data</td>
+      </tr>
+      <tr>
+        <td><strong>TikTok</strong></td>
+        <td>Measures our ads</td>
+        <td>Section 8. No photos</td>
+      </tr>
+      <tr>
+        <td><strong>Apple</strong></td>
+        <td>App Store and payments</td>
+        <td>Your payment. We get only the purchase record</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>We can also share data if the law makes us, or if GLOWD gets a new owner. A new owner must keep the promises on this page or ask you first.</p>
+
+  <h2>11. How long data is kept</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>How long</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Photos you send to AI</td>
+        <td>Not saved by us. Up to 55 days at Google</td>
+      </tr>
+      <tr>
+        <td>Finished AI results on our server</td>
+        <td>About 48 hours</td>
+      </tr>
+      <tr>
+        <td>Your private account, requests and credits</td>
+        <td>Until you delete the account</td>
+      </tr>
+      <tr>
+        <td>App statistics at PostHog</td>
+        <td>As long as our PostHog plan keeps them. Write to us and we will ask for yours to be deleted sooner</td>
+      </tr>
+      <tr>
+        <td>Purchase records at RevenueCat, ad events at TikTok</td>
+        <td>As long as their own policies say</td>
+      </tr>
+      <tr>
+        <td>Everything saved on your phone</td>
+        <td>Until you delete it or delete the app</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>12. How to delete your data</h2>
+  <p><strong>Version 2.0 and newer:</strong> go to Profile &gt; Settings &gt; Delete Glowd account. This deletes your account, your requests, the results on our server and your credits, <strong>including credits you bought</strong>. It also deletes your new reports, looks, check-ins and lesson progress from the phone. We cannot undo it.</p>
+  <p>A few things are not deleted by that button:</p>
+  <ul>
+    <li>Your subscription. Cancel it with Apple in iPhone Settings</li>
+    <li>Scans from older versions. Open Earlier scans &amp; plan in Settings, go to its settings and tap Delete all my data</li>
+    <li>A scrambled mark that a purchase was already used. It has no account number and no date, and it only stops the same purchase from being counted twice</li>
+    <li>The cost of past AI requests, without your account number</li>
+    <li>The random key in your iCloud Keychain. Without the account it points to nothing</li>
+    <li>Data at PostHog, RevenueCat and TikTok. Write to <a href="mailto:support@glowd.tech">support@glowd.tech</a> and we will ask them to delete what we can find about you</li>
+  </ul>
+  <p><strong>Version 1.3.3 and older:</strong> go to Settings &gt; Delete all my data, or delete the app. For data at PostHog, RevenueCat and TikTok, write to us.</p>
+
+  <h2>13. Your rights</h2>
+  <p>You can ask us for a copy of your data, ask us to correct or delete it, or tell us to stop using it. Write to <a href="mailto:support@glowd.tech">support@glowd.tech</a>. We may ask a few questions first, because there is no name or email on your account and we need to find the right one.</p>
+  <p><strong>In the European Economic Area, the United Kingdom and Switzerland,</strong> we use your data for these reasons. Photos for AI and the advertising ID: because you agreed, and you can take that back at any time. Account, credits and purchases: to give you what you paid for. App statistics, basic ad measurement and protection from abuse: because we need to run and improve GLOWD, and you can object. You can also complain to the data protection authority where you live.</p>
+  <p><strong>In California and other US states with similar laws,</strong> you have the right to know, delete and correct your data, and we will not treat you worse for using it. We do not sell your data for money. Sending events to TikTok to measure our ads can count as "sharing" under California law. To opt out, tap Ask App Not to Track, and write to us if you want the rest stopped too.</p>
+  <p><strong>About your face.</strong> GLOWD finds points on your face on your phone to measure it. We never receive these points, and we do not use your face to identify you.</p>
+
+  <h2>14. Where data goes</h2>
+  <p>Our server and the companies above work mainly in the United States, and Google can process requests in other countries too. If you live somewhere else, your data leaves your country.</p>
+
+  <h2>15. Age</h2>
+  <p>GLOWD is for people who are 18 or older. If you are under 18, please do not use it. If you think a child sent us a photo or data, write to us and we will delete it.</p>
+
+  <h2>16. Safety of your data</h2>
+  <p>Data travels over an encrypted connection. Results on our server are in private storage that only your account can open through the app. No system is perfectly safe. If something goes wrong and the law says we must tell you, we will.</p>
+
+  <h2>17. Changes to this page</h2>
+  <p>If we change something important, we will change the date at the top and, where we can, tell you in the app. If we want to send your photos to a new company, we will ask you again first.</p>
+
+  <h2>18. Contact us</h2>
   <p>Email: <a href="mailto:support@glowd.tech">support@glowd.tech</a></p>
 </main>
 

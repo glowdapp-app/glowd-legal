@@ -24,7 +24,7 @@
 - Visible report: 11 facial ratios with measurement context.
 - Privacy: face photos and facial landmark analysis are not uploaded for processing.
 - Free web tests: run in the browser with MediaPipe; the photo is not uploaded.
-- Price: free download; GLOWD Pro is $34.99 a year, or $7.99 a week with the first week free.
+- Price: free download; GLOWD Pro is $34.99 a year, or $7.99 a week.
 - Positioning: entertainment and educational guidance, not medical advice or an objective definition of beauty.
 
 ## Official app
