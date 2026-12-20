@@ -123,7 +123,7 @@
   <p class="meta">Effective date: December 20, 2026 · Last updated: December 20, 2026</p>
 
   <div class="tldr">
-    <strong>The short version:</strong> It depends on your version of GLOWD. In version 1.3.3 and older, we never get your photos. From version 2.0, GLOWD still measures your face on your phone, but the AI features send the photos you choose to our server and to Google's AI, directly or through OpenRouter, and only after you say yes. Our server does not save those photos. It deletes finished AI results after about 48 hours. Every version sends some data to PostHog (how the app is used), RevenueCat (purchases) and TikTok (how well our ads work).
+    <strong>The short version:</strong> It depends on your version of GLOWD. In version 1.3.3 and older, we never get your photos. From version 2.0, GLOWD still measures your face on your phone, but the AI features send your photos to our server and to Google's AI, directly or through OpenRouter, and only after you say yes. Our server does not save those photos. It deletes finished AI results after about 48 hours. Every version sends some data to PostHog (how the app is used) and RevenueCat (purchases). TikTok gets data about how well our ads work, from version 2.0 only if you allow tracking.
   </div>
 
   <h2>1. Who is responsible for your data</h2>
@@ -152,13 +152,23 @@
       </tr>
       <tr>
         <td>Your photos</td>
-        <td>Stay on your phone. We never get them.</td>
+        <td>We never get them</td>
         <td>Go to our server and to Google's AI, directly or through OpenRouter, only when you use an AI feature, and only after you agree</td>
       </tr>
       <tr>
-        <td>Check-in photos, your mood, the exercise mirror</td>
+        <td>The selfie in the first questions</td>
+        <td>Measured on your phone and saved there with your scan</td>
+        <td>Measured on your phone for the score you see there, then deleted</td>
+      </tr>
+      <tr>
+        <td>Daily check-in photos, your mood, the exercise mirror</td>
         <td>Not in this version</td>
-        <td>Stay on your phone</td>
+        <td>Stay on your phone. If your check-in photo is also the photo for a lesson, see section 3</td>
+      </tr>
+      <tr>
+        <td>What a product should be like for you, what your hair is like, your Personal colors</td>
+        <td>Not in this version</td>
+        <td>What matters for that product goes with its photo when you use Product check</td>
       </tr>
       <tr>
         <td>Account</td>
@@ -166,29 +176,43 @@
         <td>A private account without a name, email or password</td>
       </tr>
       <tr>
-        <td>App usage, purchases, ad measurement</td>
-        <td>Yes, see sections 6, 7 and 8</td>
-        <td>Yes, see sections 6, 7 and 8</td>
+        <td>App usage and purchases</td>
+        <td>Yes, see sections 6 and 7</td>
+        <td>Yes, see sections 6 and 7</td>
+      </tr>
+      <tr>
+        <td>Ad measurement by TikTok</td>
+        <td>Yes, see section 8</td>
+        <td>Only if you allow tracking, see section 8</td>
       </tr>
     </tbody>
   </table>
 
   <h2>3. Photos and AI (version 2.0 and newer)</h2>
-  <p>Before any photo leaves your phone, GLOWD shows a screen that names Google and OpenRouter and asks you to confirm that you are 18 or older and that you agree. If you say no, no photo is sent.</p>
+  <p>Before any photo leaves your phone, GLOWD shows a screen that names Google and OpenRouter and asks you to confirm that you are 18 or older and that you agree. If you say no, no photo is sent. The selfie in the first questions of the app is never sent. It is measured on your phone and deleted when you finish them.</p>
   <p><strong>When a photo is sent.</strong> After you agree and start something that needs AI:</p>
   <ul>
-    <li>After you tap Analyze on a face scan, your selfie is sent to write the notes in your report and to make the "after" picture</li>
-    <li>AI reports and Future You use the photo you choose</li>
-    <li>Studio tools, such as a haircut, makeup or an outfit, use the photos you choose. Steal a look also uses the photo of the look you want to copy</li>
-    <li>Product check uses your photo of the label and the question you type</li>
+    <li>When you make a face report, your selfie is sent to write the notes and to make the "after" picture. The photo you take for a lesson also makes a face report</li>
+    <li>Lessons show some ideas on your own face. While AI features are on, GLOWD sends your latest selfie or your Future You picture to make these pictures. It can do this before you open the lesson, so they are ready</li>
+    <li>Hair analysis, Personal style, Beauty archetype and Future You use the photo you choose</li>
+    <li>Studio tools, such as a haircut, makeup or an outfit, use the photos you choose. Steal a look also sends the photo or screenshot of the look you want to copy, even if it shows someone else</li>
+    <li>Product check uses your photo of the product or the shelf</li>
   </ul>
-  <p><strong>What goes with it.</strong> The choices needed for the result, such as the haircut you picked and whether you chose woman or man. We do not send your name or the points of your face.</p>
-  <p><strong>On our server.</strong> Hidden data inside the photo, such as the place and time it was taken, is removed. The photo is kept only in memory while the result is being made. We do not save it. We save the finished result, so you can get it back if your connection drops. We delete it about 48 hours later.</p>
-  <p><strong>At Google.</strong> Google's AI models in Google Cloud (Vertex AI) make the result. Google may keep requests that look like abuse for up to 90 days, and its staff may look at them. This is written in <a href="https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring" target="_blank">Google's page about abuse monitoring</a>.</p>
+  <p>Skin analysis and Personal colors are made on your phone. No photo is sent for them. If you want to see a color on yourself in a new picture, that picture is made by AI.</p>
+  <p><strong>What goes with it.</strong> The choices needed for the result, such as the haircut you picked and whether you chose woman or man. Some choices are made by your phone from its measurements, for example which four haircuts to show you or which brow change to draw. If you have a Beauty archetype, Future You gets its name.</p>
+  <p><strong>Product check also sends a few details about you,</strong> so the answer is for you and not for everybody. Only what matters for that kind of product goes along. If your phone cannot tell what the product is, nothing about you is sent:</p>
+  <ul>
+    <li>For your skin: what a product should be like for you, for example "should not clog pores" or "no perfume". Your phone works this out from your Skin analysis or from the questions Product check asks you. The results of the analysis themselves are not sent. If you have a beard or stubble, that goes along</li>
+    <li>For your hair: what it is like, for example curly or long, and what a product should be like for it, for example "rich care for the ends"</li>
+    <li>For makeup, hair color or clothes: your Personal colors, for example Soft Autumn</li>
+  </ul>
+  <p>We do not send your name, your scores or the points of your face.</p>
+  <p><strong>On our server.</strong> Hidden data inside the photo, such as the place and time it was taken, is removed. The photo is kept only in memory while the result is being made. We do not save it. We do not save the details for Product check either, but the answer can repeat them, for example "it has perfume, and you want none". We save the finished result, so you can get it back if your connection drops. We delete it about 48 hours later. This is the same for pictures, texts and the pictures for your lessons.</p>
+  <p><strong>At Google.</strong> Google's AI models in Google Cloud (Vertex AI) make the result. To work faster, Google can keep data from a request for up to 24 hours (<a href="https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention" target="_blank">Google's page about this</a>). It may keep requests that look like abuse for up to 90 days, and its staff may look at them (<a href="https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring" target="_blank">Google's page about abuse monitoring</a>).</p>
   <p><strong>At OpenRouter.</strong> If the direct connection to Google fails, we send the same request through OpenRouter, which passes it to Google's AI in Google Cloud. We ask OpenRouter for no routine storage and no training. It can still keep content that it must report by law. See <a href="https://openrouter.ai/privacy" target="_blank">OpenRouter's privacy policy</a>.</p>
   <p><strong>Safety check.</strong> Before making a result, AI checks photos of people for nudity and for people who clearly look under 18. If a photo is refused, we save only the reason, not the photo.</p>
   <p><strong>What we never do.</strong> We do not use your photos to find out who you are, to train our own AI, or for ads.</p>
-  <p><strong>Changing your mind.</strong> Turn off AI features in Profile &gt; Settings at any time. Lessons, check-ins, exercises and the results saved on your phone keep working.</p>
+  <p><strong>Changing your mind.</strong> Turn off AI features in Profile &gt; Settings at any time. From then on no photo and no details for Product check are sent. Face scans measured on your phone, lessons, check-ins, exercises and the results saved on your phone keep working.</p>
 
   <h2>4. Your private account (version 2.0 and newer)</h2>
   <p>The AI features need an account, so that your credits are yours. GLOWD makes it for you. There is no name, email or password. On our server we keep:</p>
@@ -198,26 +222,29 @@
     <li>When you agreed to AI and confirmed that you are 18 or older</li>
     <li>A list of your requests: which tool, when, how many credits, and whether it worked</li>
     <li>Your credits, your subscription dates and the numbers of your App Store purchases</li>
-    <li>What each AI request cost us</li>
+    <li>What each AI request cost us, and why a picture was given back, if it was</li>
+    <li>If we had to block the account: when and why</li>
     <li>For up to about three days, counters that stop abuse. One of them uses a scrambled form of your IP address</li>
   </ul>
   <p>Our server is run by Supabase in the United States. Like any hosting company, it can keep short technical logs that include IP addresses.</p>
 
   <h2>5. What stays on your phone</h2>
   <p><strong>Version 1.3.3 and older:</strong> your scans, with their photos and scores, are saved in the app. If you back up your iPhone to iCloud or to a computer, Apple includes them in that backup.</p>
-  <p><strong>Version 2.0 and newer:</strong> your reports, saved looks, check-in photos, mood and lesson progress are saved in the app and locked by iOS together with your phone. They are not part of your iPhone backup, so save the pictures you want to keep before you change phones. If you type a first name, it is saved on your phone and not sent to us. Scans made in an older version stay where they were.</p>
+  <p><strong>Version 2.0 and newer:</strong> your reports, saved looks, check-in photos, the pictures for your lessons, earlier product checks, mood and lesson progress are saved in the app and locked by iOS together with your phone. They are not part of your iPhone backup, so save the pictures you want to keep before you change phones. If you type a first name, it is saved on your phone and not sent to us. Scans made in an older version stay where they were.</p>
 
   <h2>6. How you use the app (PostHog)</h2>
   <p>We use PostHog to see which parts of the app work and where people get stuck. It receives:</p>
   <ul>
-    <li>What you do in the app: screens you open, buttons you tap, scans you start, and purchases</li>
-    <li>Your answers in the first questions: woman or man, age group, your goal and similar choices. If you type a name there, we see only that you typed one, or how long it is</li>
+    <li>What you do in the app: screens you open, buttons you tap, scans you start, lessons you finish, which AI tool you use and if it worked, and if you allowed AI</li>
+    <li>What you buy: which plan or credit pack, its price, and if the purchase worked</li>
+    <li>Product check: only the kind of answer, such as yes or no. Not the product, not the photo, not the details about you</li>
+    <li>Your answers in the first questions: woman or man, your goal and similar choices, and your age group in the versions that ask for it. If you type a name there, we see only that you typed one, or how long it is</li>
     <li>A promo code, if you enter one</li>
     <li>Your phone model, iOS version, app version, language, time zone and App Store country</li>
     <li>Your IP address, and the city it points to. This is a rough place, not your exact location. We never ask for your location</li>
     <li>A random number for your copy of the app</li>
   </ul>
-  <p>In version 1.3.3 and older, some of these events also include your overall face score, which is one number. They never include your photos or the points and measurements of your face.</p>
+  <p>In version 1.3.3 and older, some of these events also include your overall face score, which is one number. From version 2.0 the app removes scores before anything is sent. In every version, these events never include your photos or the points and measurements of your face.</p>
   <p>We may compare the time and IP address of a visit to our site with the first launch of the app, to learn which links bring people to GLOWD. See <a href="https://posthog.com/privacy" target="_blank">PostHog's privacy policy</a>.</p>
 
   <h2>7. Purchases (Apple and RevenueCat)</h2>
@@ -225,9 +252,14 @@
   <p>RevenueCat tells the app what you have bought. It receives a random ID, your purchases and subscription status, and basic facts about your phone and app. From version 2.0 that ID is your GLOWD account number. If you came from an ad in the App Store, RevenueCat also learns from Apple which of our ads it was. See <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's privacy policy</a>.</p>
 
   <h2>8. Ad measurement (TikTok)</h2>
-  <p>There are no ads inside GLOWD. We do advertise GLOWD on TikTok, and the app contains TikTok's software so we can see which ads work. It sends TikTok a few events: you opened the app, finished the first questions, saw a scan result, or bought something, and which product. With them it sends your IP address, phone model, iOS version, language and country, and an ID that Apple gives to apps from the same developer. TikTok's software can also collect technical facts about the screens and buttons in the app.</p>
-  <p>iPhone asks if you allow GLOWD to track you. If you allow it, TikTok also gets your advertising ID and can link these events with what it knows about you. If you tap Ask App Not to Track, it does not get the advertising ID.</p>
-  <p>The other data above is still sent. You can change your answer in iPhone Settings &gt; Privacy &amp; Security &gt; Tracking. See <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank">TikTok's privacy policy</a>.</p>
+  <p>There are no ads inside GLOWD. We do advertise GLOWD on TikTok, and the app contains TikTok's software so we can see which ads work. iPhone asks if you allow GLOWD to track you.</p>
+  <p><strong>If you allow it,</strong> TikTok gets a few events: you opened the app, finished the first questions, had a scan, or started a subscription, and which one. With them it gets your advertising ID, IP address, phone model, iOS version, language and country, and an ID that Apple gives to apps from the same developer. TikTok's software also reports when it crashes itself. In version 1.3.3 and older it can collect facts about the screens and buttons in the app too, with the words on some of them. From version 2.0 that part is switched off. TikTok can link all this with what it knows about you.</p>
+  <p><strong>If you tap Ask App Not to Track:</strong></p>
+  <ul>
+    <li>Version 2.0 and newer: TikTok's software does not start, and TikTok gets nothing from the app. If you allow tracking first and take it back later, we stop sending events at once, and the software does not start again the next time you open the app</li>
+    <li>Version 1.3.3 and older: TikTok does not get the advertising ID, but it still gets the rest of the data above</li>
+  </ul>
+  <p>You can change your answer in iPhone Settings &gt; Privacy &amp; Security &gt; Tracking. See <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank">TikTok's privacy policy</a>.</p>
 
   <h2>9. Our website</h2>
   <p>The free face tests on glowd.tech run in your browser. Your photo is not uploaded. The site uses PostHog to count visits, tests, the result label of a test, such as your face shape, and clicks on the App Store button. On most pages the visitor number is forgotten when you close the tab. One older page, glowd.tech/app, keeps it in a cookie. To run the tests, your browser downloads files from jsDelivr and Google, so they see your IP address.</p>
@@ -245,12 +277,12 @@
       <tr>
         <td><strong>Google</strong> (Google Cloud, Vertex AI)</td>
         <td>Makes the AI results in version 2.0 and newer</td>
-        <td>The photos, choices and questions you send to an AI feature. Face measuring uses Google's MediaPipe on your phone and sends Google none of this</td>
+        <td>The photos and choices for an AI feature and, for Product check, the details listed in section 3. Face measuring uses Google's MediaPipe on your phone and sends Google none of this</td>
       </tr>
       <tr>
         <td><strong>OpenRouter</strong></td>
         <td>Passes AI requests to Google when the direct connection fails, in version 2.0 and newer</td>
-        <td>The same photos, choices and questions as Google</td>
+        <td>The same photos, choices and details as Google</td>
       </tr>
       <tr>
         <td><strong>Supabase</strong></td>
@@ -269,7 +301,7 @@
       </tr>
       <tr>
         <td><strong>TikTok</strong></td>
-        <td>Measures our ads</td>
+        <td>Measures our ads. From version 2.0 only if you allow tracking</td>
         <td>Section 8</td>
       </tr>
       <tr>
@@ -291,11 +323,11 @@
     </thead>
     <tbody>
       <tr>
-        <td>Photos you send to AI</td>
-        <td>Not saved by us. Google may keep requests that look like abuse for up to 90 days</td>
+        <td>Photos you send to AI, and the details for Product check</td>
+        <td>Not saved by us. Google can keep data from a request for up to 24 hours, and requests that look like abuse for up to 90 days</td>
       </tr>
       <tr>
-        <td>Finished AI results on our server</td>
+        <td>Finished AI results on our server, also pictures for lessons</td>
         <td>About 48 hours</td>
       </tr>
       <tr>
@@ -318,13 +350,14 @@
   </table>
 
   <h2>12. How to delete your data</h2>
-  <p><strong>Version 2.0 and newer:</strong> go to Profile &gt; Settings &gt; Delete Glowd account. This deletes your account, your requests, the results on our server and your credits, <strong>including credits you bought</strong>. It also deletes your new reports, looks, check-ins and lesson progress from the phone. We cannot undo it.</p>
+  <p><strong>Version 2.0 and newer:</strong> go to Profile &gt; Settings &gt; Delete Glowd account. This deletes your account, your requests, the results on our server and your credits, <strong>including credits you bought</strong>. It also deletes your new reports, looks, check-ins and lesson progress from the phone. We cannot undo it. If you only want to clear the phone and keep your account and credits, tap Erase data on this iPhone.</p>
   <p>A few things are not deleted by that button:</p>
   <ul>
     <li>Your subscription. Cancel it with Apple in iPhone Settings</li>
     <li>Scans from older versions. Open Earlier scans &amp; plan in Settings, go to its settings and tap Delete all my data</li>
-    <li>A scrambled mark that a purchase was already used. It has no account number and no date, and it only stops the same purchase from being counted twice</li>
-    <li>The cost of past AI requests, without your account number</li>
+    <li>A scrambled mark that a purchase or an included report was already used, and the day of a refund if there was one. It has no account number and only stops the same thing from being counted twice</li>
+    <li>The cost of past AI requests and why a picture was given back, without your account number</li>
+    <li>If we blocked your account for breaking our terms: a scrambled code of your phone, so the block stays</li>
     <li>The random key in your iCloud Keychain. Without the account it points to nothing</li>
     <li>Data at PostHog, RevenueCat and TikTok. Write to <a href="mailto:support@glowd.tech">support@glowd.tech</a> and we will ask them to delete what we can find about you</li>
   </ul>
@@ -332,8 +365,8 @@
 
   <h2>13. Your rights</h2>
   <p>You can ask us for a copy of your data, ask us to correct or delete it, or tell us to stop using it. Write to <a href="mailto:support@glowd.tech">support@glowd.tech</a>. We may ask a few questions first, because there is no name or email on your account and we need to find the right one.</p>
-  <p><strong>In the European Economic Area, the United Kingdom and Switzerland,</strong> we use your data for these reasons. Photos for AI and the advertising ID: because you agreed, and you can take that back at any time. Account, credits and purchases: to give you what you paid for. App statistics, basic ad measurement and protection from abuse: because we need to run and improve GLOWD, and you can object. You can also complain to the data protection authority where you live.</p>
-  <p><strong>In California and other US states with similar laws,</strong> you have the right to know, delete and correct your data, and we will not treat you worse for using it. We do not sell your data for money. Sending events to TikTok to measure our ads can count as "sharing" under California law. To opt out, tap Ask App Not to Track, and write to us if you want the rest stopped too.</p>
+  <p><strong>In the European Economic Area, the United Kingdom and Switzerland,</strong> we use your data for these reasons. Photos and details for AI, and tracking by TikTok in version 2.0 and newer: because you agreed, and you can take that back at any time. Account, credits and purchases: to give you what you paid for. App statistics, ad measurement in version 1.3.3 and older, and protection from abuse: because we need to run and improve GLOWD, and you can object. You can also complain to the data protection authority where you live.</p>
+  <p><strong>In California and other US states with similar laws,</strong> you have the right to know, delete and correct your data, and we will not treat you worse for using it. We do not sell your data for money. Sending events to TikTok to measure our ads can count as "sharing" under California law. To opt out, tap Ask App Not to Track. In version 1.3.3 and older some data is still sent after that, so please update the app or write to us.</p>
   <p><strong>About your face.</strong> GLOWD finds points on your face on your phone to measure it. We never receive these points, and we do not use your face to identify you.</p>
 
   <h2>14. Where data goes</h2>
@@ -346,7 +379,7 @@
   <p>Data travels over an encrypted connection. Results on our server are in private storage that only your account can open through the app. No system is perfectly safe. If something goes wrong and the law says we must tell you, we will.</p>
 
   <h2>17. Changes to this page</h2>
-  <p>If we change something important, we will change the date at the top and, where we can, tell you in the app. If we want to send your photos to a new company, we will ask you again first.</p>
+  <p>If we change something important, we will change the date at the top and, where we can, tell you in the app. If we want to send your photos or the details for Product check to a new company, we will ask you again first.</p>
 
   <h2>18. Contact us</h2>
   <p>Email: <a href="mailto:support@glowd.tech">support@glowd.tech</a></p>
