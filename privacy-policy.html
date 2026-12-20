@@ -123,7 +123,7 @@
   <p class="meta">Effective date: December 20, 2026 · Last updated: December 20, 2026</p>
 
   <div class="tldr">
-    <strong>The short version:</strong> It depends on your version of GLOWD. In version 1.3.3 and older, we never get your photos. From version 2.0, GLOWD still measures your face on your phone, but the AI features send the photos you choose to our server and to Google, and only after you say yes. Our server does not save those photos. It deletes finished AI results after about 48 hours. Every version sends some data to PostHog (how the app is used), RevenueCat (purchases) and TikTok (how well our ads work).
+    <strong>The short version:</strong> It depends on your version of GLOWD. In version 1.3.3 and older, we never get your photos. From version 2.0, GLOWD still measures your face on your phone, but the AI features send the photos you choose to our server and to Google's AI, directly or through OpenRouter, and only after you say yes. Our server does not save those photos. It deletes finished AI results after about 48 hours. Every version sends some data to PostHog (how the app is used), RevenueCat (purchases) and TikTok (how well our ads work).
   </div>
 
   <h2>1. Who is responsible for your data</h2>
@@ -153,7 +153,7 @@
       <tr>
         <td>Your photos</td>
         <td>Stay on your phone. We never get them.</td>
-        <td>Go to our server and to Google only when you use an AI feature, and only after you agree</td>
+        <td>Go to our server and to Google's AI, directly or through OpenRouter, only when you use an AI feature, and only after you agree</td>
       </tr>
       <tr>
         <td>Check-in photos, your mood, the exercise mirror</td>
@@ -174,7 +174,7 @@
   </table>
 
   <h2>3. Photos and AI (version 2.0 and newer)</h2>
-  <p>Before any photo leaves your phone, GLOWD shows a screen that names Google and asks you to confirm that you are 18 or older and that you agree. If you say no, no photo is sent.</p>
+  <p>Before any photo leaves your phone, GLOWD shows a screen that names Google and OpenRouter and asks you to confirm that you are 18 or older and that you agree. If you say no, no photo is sent.</p>
   <p><strong>When a photo is sent.</strong> After you agree and start something that needs AI:</p>
   <ul>
     <li>After you tap Analyze on a face scan, your selfie is sent to write the notes in your report and to make the "after" picture</li>
@@ -184,8 +184,8 @@
   </ul>
   <p><strong>What goes with it.</strong> The choices needed for the result, such as the haircut you picked and whether you chose woman or man. We do not send your name or the points of your face.</p>
   <p><strong>On our server.</strong> Hidden data inside the photo, such as the place and time it was taken, is removed. The photo is kept only in memory while the result is being made. We do not save it. We save the finished result, so you can get it back if your connection drops. We delete it about 48 hours later.</p>
-  <p><strong>At Google.</strong> We use Google's Gemini API. We ask Google not to store the request. Google still keeps what is sent and the result for up to 55 days to find abuse and to follow the law, and its staff may look at content that its safety systems flag. This is written in <a href="https://ai.google.dev/gemini-api/docs/usage-policies" target="_blank">Google's usage policy</a>.</p>
-  <p>What else Google may do with this content is written in the <a href="https://ai.google.dev/gemini-api/terms" target="_blank">Gemini API terms</a>.</p>
+  <p><strong>At Google.</strong> Google's AI models in Google Cloud (Vertex AI) make the result. Google may keep requests that look like abuse for up to 90 days, and its staff may look at them. This is written in <a href="https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring" target="_blank">Google's page about abuse monitoring</a>.</p>
+  <p><strong>At OpenRouter.</strong> If the direct connection to Google fails, we send the same request through OpenRouter, which passes it to Google's AI in Google Cloud. We ask OpenRouter for no routine storage and no training. It can still keep content that it must report by law. See <a href="https://openrouter.ai/privacy" target="_blank">OpenRouter's privacy policy</a>.</p>
   <p><strong>Safety check.</strong> Before making a result, AI checks photos of people for nudity and for people who clearly look under 18. If a photo is refused, we save only the reason, not the photo.</p>
   <p><strong>What we never do.</strong> We do not use your photos to find out who you are, to train our own AI, or for ads.</p>
   <p><strong>Changing your mind.</strong> Turn off AI features in Profile &gt; Settings at any time. Lessons, check-ins, exercises and the results saved on your phone keep working.</p>
@@ -206,7 +206,6 @@
   <h2>5. What stays on your phone</h2>
   <p><strong>Version 1.3.3 and older:</strong> your scans, with their photos and scores, are saved in the app. If you back up your iPhone to iCloud or to a computer, Apple includes them in that backup.</p>
   <p><strong>Version 2.0 and newer:</strong> your reports, saved looks, check-in photos, mood and lesson progress are saved in the app and locked by iOS together with your phone. They are not part of your iPhone backup, so save the pictures you want to keep before you change phones. If you type a first name, it is saved on your phone and not sent to us. Scans made in an older version stay where they were.</p>
-  <p>If you paste a link to a post from TikTok, Instagram or Pinterest, your phone opens that post to get its picture. That site then sees the visit, as it would in a browser.</p>
 
   <h2>6. How you use the app (PostHog)</h2>
   <p>We use PostHog to see which parts of the app work and where people get stuck. It receives:</p>
@@ -245,9 +244,14 @@
     </thead>
     <tbody>
       <tr>
-        <td><strong>Google</strong> (Gemini API)</td>
+        <td><strong>Google</strong> (Google Cloud, Vertex AI)</td>
         <td>Makes the AI results in version 2.0 and newer</td>
         <td>The photos, choices and questions you send to an AI feature. Face measuring uses Google's MediaPipe on your phone and sends Google none of this</td>
+      </tr>
+      <tr>
+        <td><strong>OpenRouter</strong></td>
+        <td>Passes AI requests to Google when the direct connection fails, in version 2.0 and newer</td>
+        <td>The same photos, choices and questions as Google</td>
       </tr>
       <tr>
         <td><strong>Supabase</strong></td>
@@ -289,7 +293,7 @@
     <tbody>
       <tr>
         <td>Photos you send to AI</td>
-        <td>Not saved by us. Up to 55 days at Google</td>
+        <td>Not saved by us. Google may keep requests that look like abuse for up to 90 days</td>
       </tr>
       <tr>
         <td>Finished AI results on our server</td>
