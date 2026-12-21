@@ -12,7 +12,7 @@
 - [What hairstyle suits me](https://glowd.tech/what-hairstyle-suits-me/): Free in-browser test. Face shape from a selfie, then haircuts to try and to skip for women and men, plus a forehead note from the hairline found in the photo.
 - [Facial thirds calculator](https://glowd.tech/facial-thirds-calculator/): Free in-browser test. Upper, middle and lower thirds as shares of face length (GLOWD range 30-36% each), with the hairline found in the photo rather than estimated, and the upper-lip share of the lower third.
 - [Methodology](https://glowd.tech/methodology/): Landmark detection, ratio calculation, scoring curve, reference context, privacy, and limitations.
-- [Facial ratios](https://glowd.tech/facial-ratios/): Plain-language definitions and GLOWD reference ranges for the 11 ratios shown in the app, what changes each one, and which free test measures it.
+- [Facial ratios](https://glowd.tech/facial-ratios/): Plain-language definitions and GLOWD reference ranges for 11 facial ratios as GLOWD 1.3.3 and the free tests use them, what changes each one, and which free test measures it.
 
 ## Guides
 - [Oval face shape](https://glowd.tech/oval-face-shape/): How to tell an oval face from oblong, round and diamond (length 1.25-1.5 times the cheekbone width, jaw 0.78-0.92 of it), plus haircuts for women and men, brows, glasses and beards that suit it.
@@ -22,8 +22,8 @@
 ## Product facts
 - Platform: iPhone, iOS 17 or later.
 - Face mapping: dense MediaPipe landmark mesh processed on device.
-- Visible report: 11 facial ratios with measurement context.
-- Privacy: face photos and facial landmark analysis are not uploaded for processing.
+- Face report: shape, proportions, symmetry, brows, eyes, nose, lips, jaw and cheekbones, each with what was measured. Version 1.3.3 and older: 11 facial ratios.
+- Privacy: the face is measured on the iPhone. From version 2.0, AI features send photos to GLOWD's server and Google's AI, directly or through OpenRouter, only after the user agrees. Photos are not saved, results are deleted after about 48 hours. From version 1.3.3 and older GLOWD never gets photos.
 - Free web tests: run in the browser with MediaPipe; the photo is not uploaded.
 - Price: free download; GLOWD Pro is $34.99 a year, or $7.99 a week.
 - Positioning: entertainment and educational guidance, not medical advice or an objective definition of beauty.
