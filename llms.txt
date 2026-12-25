@@ -21,6 +21,7 @@
 - [Hunter eyes](https://glowd.tech/hunter-eyes/): What the slang term means (positive canthal tilt, low brow, little visible upper lid, almond opening, deep-set eye), how it differs from prey, hooded and almond eyes, which of these traits a front selfie can measure (tilt, brow gap, eye opening) and which it cannot (lid show, depth), and what brows, liner and angle change. No medical definition or cutoff exists.
 - [Heart face shape](https://glowd.tech/heart-face-shape/): How to tell a heart-shaped face from diamond, oval and inverted triangle (in the GLOWD detector: forehead over 0.95 of the cheekbone width, jaw 0.78-0.85 of it, length 1.25-1.5 times it), why a widow's peak is not required, plus haircuts for women and men, glasses, brows and beards that suit it.
 - [QOVES review](https://glowd.tech/qoves-review/): What a QOVES membership costs ($99 a year at checkout on 24 Dec 2026, list price $150, plus add-ons), what the report includes, delivery time, refund and rework rules, photo retention, and a dated comparison with GLOWD that says where QOVES does more. Written by GLOWD, a competitor, from QOVES's own pages.
+- [Diamond face shape](https://glowd.tech/diamond-face-shape/): How to tell a diamond face from oval, heart and round (cheekbones widest, forehead and jaw both narrower; in the GLOWD detector: jaw under 0.78 of the cheekbone width, length 1.25-1.5 times it), why there is no reliable figure for how rare it is, plus haircuts for women and men, glasses, brows and beards that suit it.
 
 ## Product facts
 - Platform: iPhone, iOS 17 or later.
